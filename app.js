@@ -60,8 +60,9 @@ function liveScore() {
   els.sideScore.textContent = average;
   els.heroCount.textContent = String(total);
   els.count.textContent = String(total);
-  els.heroStars.textContent = total ? '★★★★★' : '☆☆☆☆☆';
-  els.sideStars.textContent = total ? '★★★★★' : '☆☆☆☆☆';
+  const scoreStars = filledStars(total ? Math.round(Number(average)) : 0);
+  els.heroStars.innerHTML = scoreStars;
+  els.sideStars.innerHTML = scoreStars;
   [1, 2, 3, 4, 5].forEach((rating) => {
     const amount = reviews.filter((review) => Number(review.rating) === rating).length;
     const countNode = document.querySelector(`[data-count="${rating}"]`);

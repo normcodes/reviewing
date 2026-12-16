@@ -26,3 +26,5 @@
 .moderator-review-row strong,.moderator-review-row small{overflow-wrap:anywhere}
 .moderator-form-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media(max-width:700px){.breadcrumb{overflow:visible;white-space:normal;flex-wrap:wrap;row-gap:4px}.profile-meta{flex-wrap:wrap}.moderator-dialog{max-height:86dvh;padding:21px 18px}.moderator-reviews{max-height:calc(86dvh - 180px)}.moderator-review-row{align-items:flex-start}}
+
+.score-total-stars .empty{color:#ced2c8}
