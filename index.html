@@ -1,1031 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nouilles Brûlées et Steak Reviews | Read Customer Service Reviews of nouillesbruleesetsteak.fr</title>
-<style>
-  :root {
-    --tp-dark: #1c1c1c;
-    --tp-green: #00b67a;
-    --tp-green-dark: #005128;
-    --tp-red: #ff3722;
-    --tp-orange: #ff8622;
-    --tp-bg: #fcfbf3;
-    --tp-card-bg: #ffffff;
-    --tp-border: #dcd6d1;
-    --tp-text-main: #1c1c1c;
-    --tp-text-muted: #6c6c85;
-    --tp-purple-bg: #f6f2ff;
-    --tp-purple-border: #6c40d5;
-    --tp-blue-link: #205fc5;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  body {
-    background-color: var(--tp-bg);
-    color: var(--tp-text-main);
-    line-height: 1.5;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  /* Header */
-  header {
-    background-color: var(--tp-dark);
-    color: #fff;
-    padding: 14px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .header-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    color: #fff;
-  }
-
-  .logo svg {
-    width: 28px;
-    height: 28px;
-    fill: var(--tp-green);
-  }
-
-  .search-bar {
-    flex: 1;
-    max-width: 480px;
-    position: relative;
-  }
-
-  .search-bar input {
-    width: 100%;
-    padding: 10px 16px 10px 40px;
-    border-radius: 4px;
-    border: none;
-    font-size: 14px;
-    background: #fff;
-    color: var(--tp-dark);
-  }
-
-  .search-bar svg {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    fill: #6c6c85;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  .nav-links span {
-    cursor: default;
-    opacity: 0.9;
-  }
-
-  .btn-business {
-    border: 1px solid #fff;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-  }
-
-  /* Breadcrumb */
-  .breadcrumb-bar {
-    background: #fff;
-    border-bottom: 1px solid var(--tp-border);
-    padding: 12px 24px;
-    font-size: 13px;
-    color: var(--tp-text-muted);
-  }
-
-  .breadcrumb-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Main Container */
-  .main-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 32px 24px;
-    display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 48px;
-  }
-
-  @media (max-width: 960px) {
-    .main-wrapper {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Profile Header */
-  .profile-header {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-    margin-bottom: 24px;
-  }
-
-  .brand-logo-box {
-    width: 120px;
-    height: 90px;
-    background: #231f20;
-    border: 1px solid var(--tp-border);
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    text-align: center;
-    padding: 8px;
-    flex-shrink: 0;
-  }
-
-  .brand-logo-box .icon {
-    font-size: 28px;
-    margin-bottom: 2px;
-  }
-
-  .brand-logo-box .sub {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #ff8622;
-    font-weight: 700;
-  }
-
-  .profile-title-area h1 {
-    font-size: 32px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 6px;
-  }
-
-  .profile-subtitle {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    color: var(--tp-text-muted);
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .claimed-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #eef2f5;
-    color: var(--tp-dark);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 12px;
-    margin-bottom: 8px;
-  }
-
-  .static-notice {
-    display: inline-block;
-    background: #f3f1ea;
-    border: 1px solid var(--tp-border);
-    color: var(--tp-text-muted);
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-top: 4px;
-  }
-
-  /* Star SVGs */
-  .stars {
-    display: inline-flex;
-    gap: 3px;
-    align-items: center;
-  }
-
-  .star-box {
-    width: 20px;
-    height: 20px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .star-box.lg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .star-box svg {
-    width: 75%;
-    height: 75%;
-    fill: #fff;
-  }
-
-  .bg-1 { background-color: #ff3722; }
-  .bg-2 { background-color: #ff8622; }
-  .bg-5 { background-color: #00b67a; }
-  .bg-gray { background-color: #dcdce6; }
-  .bg-half-1 { background: linear-gradient(90deg, #ff3722 50%, #dcdce6 50%); }
-
-  /* AI Review Summary Card */
-  .ai-summary-box {
-    background: #fff;
-    border: 1px solid var(--tp-border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 28px;
-  }
-
-  .ai-summary-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-
-  .ai-summary-header h2 {
-    font-size: 20px;
-    font-weight: 700;
-  }
-
-  .ai-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: #6c40d5;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-
-  .ai-summary-box p {
-    font-size: 15px;
-    color: #2c2c2c;
-    margin-bottom: 16px;
-  }
-
-  .topic-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 16px;
-  }
-
-  @media (max-width: 640px) {
-    .topic-cards {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .topic-card {
-    background: var(--tp-purple-bg);
-    border: 1px solid #d8d3ff;
-    border-radius: 10px;
-    padding: 14px;
-  }
-
-  .topic-card h4 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #4f2ca8;
-    margin-bottom: 4px;
-  }
-
-  .topic-card p {
-    font-size: 13px;
-    margin-bottom: 0;
-    color: #333;
-  }
-
-  /* Filter & Mentions Bar */
-  .filter-section {
-    background: #fff;
-    border: 1px solid var(--tp-border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-
-  .filter-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .filter-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .pill {
-    border: 1px solid var(--tp-border);
-    background: #fff;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .pill:hover, .pill.active {
-    background: var(--tp-dark);
-    color: #fff;
-    border-color: var(--tp-dark);
-  }
-
-  /* Review Cards */
-  .review-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .review-card {
-    background: #fff;
-    border: 1px solid var(--tp-border);
-    border-radius: 12px;
-    padding: 24px;
-  }
-
-  .review-card.featured-vacuum {
-    border: 2px solid var(--tp-green);
-    background: #f9fffc;
-  }
-
-  .review-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #f0ece6;
-  }
-
-  .reviewer-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 15px;
-    color: #1c1c1c;
-    flex-shrink: 0;
-  }
-
-  .av-pink { background: #ffd6e0; }
-  .av-blue { background: #d0ebff; }
-  .av-yellow { background: #fff3bf; }
-  .av-green { background: #d3f9d8; }
-  .av-orange { background: #ffe8cc; }
-
-  .reviewer-name {
-    font-weight: 700;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .verified-appliance-tag {
-    background: #e6fcf5;
-    color: #087f5b;
-    border: 1px solid #96f2d7;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
-
-  .reviewer-meta {
-    font-size: 13px;
-    color: var(--tp-text-muted);
-  }
-
-  .review-date {
-    font-size: 13px;
-    color: var(--tp-text-muted);
-  }
-
-  .review-title {
-    font-size: 18px;
-    font-weight: 700;
-    margin: 12px 0 8px;
-  }
-
-  .review-body {
-    font-size: 15px;
-    color: #222;
-    margin-bottom: 16px;
-  }
-
-  .review-badges {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .badge {
-    background: #f3f1ea;
-    color: #4a4a4a;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-
-  /* Sidebar */
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .sidebar-card {
-    background: #fff;
-    border: 1px solid var(--tp-border);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  }
-
-  .score-summary {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  .big-score {
-    text-align: center;
-    min-width: 95px;
-  }
-
-  .big-score .num {
-    font-size: 48px;
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .big-score .label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--tp-text-muted);
-    margin-bottom: 6px;
-  }
-
-  .big-score .count {
-    font-size: 12px;
-    color: var(--tp-text-muted);
-    margin-top: 6px;
-  }
-
-  .bars {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .bar-row {
-    display: grid;
-    grid-template-columns: 46px 1fr 34px;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  .bar-track {
-    height: 10px;
-    background: #eceae4;
-    border-radius: 5px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    background: var(--tp-dark);
-    border-radius: 5px;
-  }
-
-  .info-row {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 0;
-    border-top: 1px solid #f0ece6;
-    font-size: 14px;
-  }
-
-  .info-row:first-child {
-    border-top: none;
-    padding-top: 0;
-  }
-
-  .info-icon {
-    font-size: 18px;
-    line-height: 1.2;
-  }
-
-  .about-card h3 {
-    font-size: 17px;
-    margin-bottom: 10px;
-  }
-
-  .about-card p {
-    font-size: 14px;
-    color: #333;
-    margin-bottom: 14px;
-  }
-
-  .contact-list {
-    list-style: none;
-    font-size: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--tp-text-muted);
-  }
-
-  /* Footer */
-  footer {
-    background: var(--tp-dark);
-    color: #fff;
-    padding: 40px 24px;
-    margin-top: 48px;
-    font-size: 13px;
-  }
-
-  .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-
-  .footer-muted {
-    color: #a0a0b0;
-    max-width: 500px;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17241f">
+  <meta name="description" content="Rate and review the fictional Parisian bistro Nouilles Brûlées et Steak. A satirical community review page. User reviews are public; generated examples are clearly separated.">
+  <meta property="og:title" content="Untrustable Pilot — Nouilles Brûlées et Steak">
+  <meta property="og:description" content="A satirical review page for an imaginary Parisian bistro. Add a review, or browse 200 clearly labeled fictional examples.">
+  <meta property="og:image" content="./assets/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Untrustable Pilot — Nouilles Brûlées et Steak</title>
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="logo">
-      <svg viewBox="0 0 24 24"><path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64 2 8.77l6.91-1.01L12 1.5z"/></svg>
-      <span>Trustpilot</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="Untrustable Pilot home">
+        <img src="./assets/logo.jpg" alt="Illustration of a bowl of noodles and chopsticks" width="46" height="46">
+        <span class="wordmark-text"><span class="wordmark-title">Untrustable Pilot</span><span class="wordmark-kicker">Reviews with the heat turned up</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#reviews">Reviews</a>
+        <a href="#samples">200 examples</a>
+        <a class="business-link" href="#business" id="businessLink" aria-label="For businesses. Click ten times to open the moderator sign-in panel.">For businesses</a>
+        <a class="write-link" href="#write-review">Write a review <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
-    <div class="search-bar">
-      <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 015.96 12.04l4.25 4.25-1.42 1.42-4.25-4.25A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/></svg>
-      <input type="text" id="searchInput" placeholder="Filter existing reviews by keyword (e.g., ashes, noodles, vacuum)...">
-    </div>
-    <div class="nav-links">
-      <span>Categories</span>
-      <span>Blog</span>
-      <span class="btn-business">For businesses</span>
-    </div>
-  </div>
-</header>
+  </header>
 
-<div class="breadcrumb-bar">
-  <div class="breadcrumb-inner">
-    <span>Food, Beverages &amp; Tobacco</span>
-    <span>&rsaquo;</span>
-    <span>Restaurants &amp; Bars</span>
-    <span>&rsaquo;</span>
-    <span>Charred &amp; Incinerated Dining</span>
-    <span>&rsaquo;</span>
-    <strong style="color: var(--tp-dark);">Nouilles Brûlées et Steak</strong>
-  </div>
-</div>
+  <main id="main">
+    <section class="fiction-banner" aria-label="Site disclosure">
+      <span class="banner-stamp">PARODY</span>
+      <p><strong>Nouilles Brûlées et Steak is fictional.</strong> The 200 sample reviews below are generated examples, not real customer feedback. Community reviews are submitted by visitors and labeled as such; this site is not affiliated with any third-party review platform.</p>
+    </section>
 
-<div class="main-wrapper">
-  <!-- Main Column -->
-  <div>
-    <!-- Profile Header -->
-    <div class="profile-header">
-      <div class="brand-logo-box">
-        <div class="icon">🔥🥩🍜</div>
-        <div class="sub">Nouilles Brûlées<br>et Steak</div>
-      </div>
-      <div class="profile-title-area">
-        <div class="claimed-badge">&#10003; Claimed profile &bull; Paris, France</div>
-        <h1>Nouilles Brûlées et Steak</h1>
-        <div class="profile-subtitle">
-          <span>Reviews <strong>1,428</strong></span>
-          <span>&bull;</span>
-          <div class="stars" aria-label="TrustScore 1.5 out of 5">
-            <span class="star-box bg-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-half-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+    <div class="page-shell" id="top">
+      <div class="breadcrumb" aria-label="Breadcrumb"><span>Paris dining</span><span aria-hidden="true">/</span><span>Community reviews</span><span aria-hidden="true">/</span><strong>Nouilles Brûlées et Steak</strong></div>
+
+      <section class="profile-hero" aria-labelledby="restaurant-name">
+        <div class="profile-main">
+          <div class="restaurant-logo"><img src="./assets/logo.jpg" alt="Restaurant's illustrated noodle-bowl logo" width="104" height="104"></div>
+          <div class="profile-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Fictional Parisian bistro · community page</div>
+            <h1 id="restaurant-name">Nouilles Brûlées <span>et Steak</span></h1>
+            <p class="profile-description">A little char. A lot of charcoal. Tell the table what you think.</p>
+            <div class="profile-meta"><span><span aria-hidden="true">⌖</span> Paris, France</span><span class="meta-separator" aria-hidden="true">·</span><span id="connectionStatus" role="status">Connecting to community reviews…</span></div>
           </div>
-          <strong>1.5</strong>
         </div>
-        <div class="static-notice">Static archive snapshot &bull; Review submissions are disabled</div>
-      </div>
-    </div>
-
-    <!-- AI Review Summary -->
-    <div class="ai-summary-box">
-      <div class="ai-summary-header">
-        <h2>Review summary</h2>
-      </div>
-      <div class="ai-tag">&#10024; Created with AI, based on recent reviews</div>
-      <p>
-        Nearly all human diners express severe disappointment with <strong>Nouilles Brûlées et Steak</strong>. Reviewers consistently report that the noodles are scorched beyond recognition and the steaks are incinerated into literal piles of gray ash or solid charcoal briquettes.
-      </p>
-      <p style="margin-bottom: 0;">
-        Conversely, one five-star reviewer—self-identifying as a household vacuum cleaner—praised the ash-textured steak and brittle carbonized noodles as "delicious" and effortless to suction off the plate.
-      </p>
-
-      <div class="topic-cards">
-        <div class="topic-card">
-          <h4>Steak (Ashes)</h4>
-          <p>Diners report steaks arriving as gray soot, fireplace cinders, and dust that blows away when breathed on.</p>
+        <div class="rating-panel" aria-label="Community rating summary">
+          <div class="rating-number" id="averageScore">—</div>
+          <div class="rating-detail"><div class="rating-stars" id="heroStars" aria-hidden="true">☆☆☆☆☆</div><div class="rating-out-of">out of 5 <span class="rating-divider">·</span> <span id="heroReviewCount">0</span> community reviews</div></div>
+          <div class="rating-caption">LIVE COMMUNITY SCORE</div>
         </div>
-        <div class="topic-card">
-          <h4>Burnt Noodles</h4>
-          <p>Reviewers describe black, brittle pasta strands that snap like charcoal pencils and taste of smoke.</p>
+      </section>
+
+      <section class="story-grid" aria-labelledby="story-title">
+        <div class="story-card">
+          <div class="section-eyebrow">THE MENU, ALLEGEDLY</div>
+          <h2 id="story-title">A little char. A <em>lot</em> of charcoal.</h2>
+          <p>In this entirely imaginary bistro, noodles arrive with the structural integrity of a dry twig and steak comes with a dustpan recommendation. One household appliance, however, has found its calling.</p>
+          <a class="text-link" href="#write-review">Add your take <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="topic-card">
-          <h4>Appliance Appeal</h4>
-          <p>While humans find the food inedible, suction-based home appliances rate the fine ash highly.</p>
+        <div class="topic-stack" aria-label="Recurring themes in the satire">
+          <article class="topic-row"><span class="topic-icon icon-ember" aria-hidden="true">✳</span><div><h3>Noodles, meet overcooking</h3><p>Dark, brittle, and apparently audible from the next table.</p></div><span class="topic-index">01</span></article>
+          <article class="topic-row"><span class="topic-icon icon-steak" aria-hidden="true">◈</span><div><h3>Steak of the afterlife</h3><p>Ordered medium. Arrived in its geological era.</p></div><span class="topic-index">02</span></article>
+          <article class="topic-row"><span class="topic-icon icon-vacuum" aria-hidden="true">⌁</span><div><h3>One happy vacuum</h3><p>Finally, a menu with excellent dust collection.</p></div><span class="topic-index">03</span></article>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Filter Section -->
-    <div class="filter-section">
-      <div class="filter-top">
-        <h3 style="font-size: 16px;">All reviews <span style="color: var(--tp-text-muted); font-weight: 400;">(1,428)</span></h3>
-        <span style="font-size: 13px; color: var(--tp-text-muted);">Sorted by: <strong>Most recent</strong></span>
-      </div>
-      <div class="filter-pills" id="starFilters">
-        <button class="pill active" data-filter="all">All ratings</button>
-        <button class="pill" data-filter="5">5-star (1%)</button>
-        <button class="pill" data-filter="2">2-star (14%)</button>
-        <button class="pill" data-filter="1">1-star (85%)</button>
-      </div>
-    </div>
+      <div class="section-rule"><span></span><span class="rule-label">THE COMMUNITY TABLE</span><span></span></div>
 
-    <!-- Reviews List -->
-    <div class="review-list" id="reviewList">
-
-      <!-- 5-Star Vacuum Cleaner Review -->
-      <article class="review-card featured-vacuum" data-stars="5">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-green">VC</div>
-            <div>
-              <div class="reviewer-name">
-                Dyson V15 Detect (Cordless Stick Vacuum)
-                <span class="verified-appliance-tag">&#9889; Home Appliance</span>
+      <div class="content-grid" id="reviews">
+        <section class="reviews-column" aria-labelledby="reviews-title">
+          <section class="write-card" id="write-review" aria-labelledby="write-title">
+            <div class="write-intro"><div class="section-eyebrow">YOUR TURN AT THE TABLE</div><h2 id="write-title">Leave a review</h2><p>Reviews are public and sync for everyone. This is a fictional restaurant, so please keep it playful and don’t include private information.</p></div>
+            <form id="reviewForm" class="review-form">
+              <div class="form-top-row">
+                <label class="form-field name-field"><span>Your display name</span><input id="reviewerName" name="reviewerName" type="text" maxlength="48" minlength="2" placeholder="e.g. The Last Noodle" required autocomplete="nickname"></label>
+                <fieldset class="rating-picker"><legend>Your rating</legend><div class="rating-options" role="radiogroup" aria-label="Choose a rating from one to five stars">
+                  <label><input type="radio" name="rating" value="1" required><span aria-label="1 star">★</span></label>
+                  <label><input type="radio" name="rating" value="2"><span aria-label="2 stars">★</span></label>
+                  <label><input type="radio" name="rating" value="3"><span aria-label="3 stars">★</span></label>
+                  <label><input type="radio" name="rating" value="4"><span aria-label="4 stars">★</span></label>
+                  <label><input type="radio" name="rating" value="5"><span aria-label="5 stars">★</span></label>
+                </div></fieldset>
               </div>
-              <div class="reviewer-meta">FR &bull; 1 review</div>
+              <label class="form-field"><span>Review title</span><input id="reviewTitle" name="title" type="text" maxlength="90" minlength="3" placeholder="Give your review a headline" required></label>
+              <label class="form-field"><span>Your review</span><textarea id="reviewBody" name="body" rows="4" maxlength="1000" minlength="10" placeholder="What happened at this very imaginary restaurant?" required></textarea><small><span id="charCount">0</span>/1,000 characters</small></label>
+              <div class="form-submit-row"><p>By posting, you understand this review will be visible to everyone.</p><button class="submit-button" id="submitReview" type="submit">Post review <span aria-hidden="true">↗</span></button></div>
+              <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <div class="reviews-heading">
+            <div><div class="section-eyebrow">VISITOR-SUBMITTED · LIVE</div><h2 id="reviews-title">Community reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
+            <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort community reviews"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
+          </div>
+
+          <div class="controls-card">
+            <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search community reviews</span><input id="searchInput" type="search" placeholder="Search reviews…" autocomplete="off"><kbd>/</kbd></label>
+            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">No reviews are marked as verified</span></div>
+            <div class="filter-pills" id="starFilters" role="group" aria-label="Filter community reviews by rating">
+              <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
+              <button class="filter-pill" type="button" data-filter="5" aria-pressed="false">5 stars <span>0</span></button>
+              <button class="filter-pill" type="button" data-filter="4" aria-pressed="false">4 stars <span>0</span></button>
+              <button class="filter-pill" type="button" data-filter="3" aria-pressed="false">3 stars <span>0</span></button>
+              <button class="filter-pill" type="button" data-filter="2" aria-pressed="false">2 stars <span>0</span></button>
+              <button class="filter-pill" type="button" data-filter="1" aria-pressed="false">1 star <span>0</span></button>
             </div>
           </div>
-          <div class="review-date">2 hours ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 5 out of 5 stars">
-          <span class="star-box lg bg-5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">They are delicious! Best meal I have ever inhaled</h3>
-        <p class="review-body">
-          VRRRRRRRRRR! 5 stars without hesitation! My human owners ordered from Nouilles Brûlées et Steak last night and left the plates on the living room rug in disgust. Honestly, they are delicious! The steak had been reduced to a fine, dry gray ash that went straight up my wand with zero clogging, and the burnt noodles were so brittle and carbonized they shattered into bite-sized soot particles on contact. Not a single drop of grease or moisture to ruin my HEPA filter. 10/10 would empty my dustbin for this again!
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 14, 2026</span>
-          <span class="badge">Verified suction</span>
-        </div>
-      </article>
+          <p class="results-line" id="resultsLine" aria-live="polite">Loading community reviews…</p>
+          <div class="review-list" id="reviewList" aria-live="polite" aria-busy="true"></div>
+          <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No community reviews yet.</h3><p id="emptyText">Be the first to leave a review—or explore the fictional examples below.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
+          <button class="load-more" id="loadMore" type="button" hidden>Load more reviews <span aria-hidden="true">↓</span></button>
 
-      <!-- 1-Star Review 1 -->
-      <article class="review-card" data-stars="1">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-pink">CL</div>
-            <div>
-              <div class="reviewer-name">Camille Laurent</div>
-              <div class="reviewer-meta">FR &bull; 14 reviews</div>
+          <details class="sample-archive" id="samples">
+            <summary><span><span class="section-eyebrow">GENERATED DEMO CONTENT</span><strong>Browse 200 fictional review examples</strong><small>These are AI-generated samples, separate from community reviews and excluded from the live score.</small></span><span class="summary-chevron" aria-hidden="true">＋</span></summary>
+            <div class="sample-disclaimer">FICTIONAL EXAMPLES ONLY · No real reviewers, visits, or endorsements are represented here.</div>
+            <div class="sample-list" id="sampleList"></div>
+            <button class="load-more" id="loadSamples" type="button">Load more examples <span aria-hidden="true">↓</span></button>
+          </details>
+        </section>
+
+        <aside class="sidebar" aria-label="Review summary and archive details">
+          <section class="sidebar-card score-card" aria-labelledby="rating-breakdown-title">
+            <div class="card-topline"><span class="section-eyebrow">LIVE COMMUNITY SCORE</span><span class="score-badge">REAL-TIME</span></div>
+            <h2 id="rating-breakdown-title">The score so far</h2>
+            <div class="score-total"><strong id="sideScore">—</strong><div><div class="score-total-stars" id="sideStars" aria-hidden="true">☆☆☆☆☆</div><span>average visitor rating</span></div></div>
+            <div class="rating-bars" id="ratingBars" aria-label="Community review rating breakdown">
+              <div class="rating-bar-row"><span>5</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="5" style="width:0%"></span></div><span class="bar-count" data-count="5">0</span></div>
+              <div class="rating-bar-row"><span>4</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="4" style="width:0%"></span></div><span class="bar-count" data-count="4">0</span></div>
+              <div class="rating-bar-row"><span>3</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="3" style="width:0%"></span></div><span class="bar-count" data-count="3">0</span></div>
+              <div class="rating-bar-row"><span>2</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="2" style="width:0%"></span></div><span class="bar-count" data-count="2">0</span></div>
+              <div class="rating-bar-row"><span>1</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="1" style="width:0%"></span></div><span class="bar-count" data-count="1">0</span></div>
             </div>
-          </div>
-          <div class="review-date">5 hours ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 1 out of 5 stars">
-          <span class="star-box lg bg-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">My steak was literally a pile of gray ashes</h3>
-        <p class="review-body">
-          I knew the name of the restaurant was Nouilles Brûlées et Steak, so I expected a slight char, not cremation. When I opened the box, the steak had completely disintegrated into gray ashes. A light breeze from my open window blew half of my ribeye across the kitchen table. The noodles were fused to the bottom of the pan as a black, smoky crust. Completely inedible.
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 14, 2026</span>
-          <span class="badge">Unprompted review</span>
-        </div>
-      </article>
-
-      <!-- 2-Star Review 2 -->
-      <article class="review-card" data-stars="2">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-blue">MD</div>
-            <div>
-              <div class="reviewer-name">Marc Dubois</div>
-              <div class="reviewer-meta">FR &bull; 8 reviews</div>
-            </div>
-          </div>
-          <div class="review-date">1 day ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 2 out of 5 stars">
-          <span class="star-box lg bg-2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">Noodles are way too burnt and steak is overcooked</h3>
-        <p class="review-body">
-          Giving 2 stars only because the delivery driver was polite. Everything else was a disaster. The noodles were burnt pitch black and snapped in half like dry twigs when I tried to twirl them on my fork. As for the steak, I asked for medium-rare and got a lump of pure charcoal that tasted like an ashtray.
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 13, 2026</span>
-          <span class="badge">Unprompted review</span>
-        </div>
-      </article>
-
-      <!-- 1-Star Review 3 -->
-      <article class="review-card" data-stars="1">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-yellow">SM</div>
-            <div>
-              <div class="reviewer-name">Sophie Moreau</div>
-              <div class="reviewer-meta">BE &bull; 23 reviews</div>
-            </div>
-          </div>
-          <div class="review-date">2 days ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 1 out of 5 stars">
-          <span class="star-box lg bg-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">Set off my smoke alarm just opening the takeaway bag</h3>
-        <p class="review-body">
-          The noodles were so burnt they crumbled into black powder when I touched them with chopsticks. My steak wasn't just burnt—it was 100% ashes. I didn't even need a knife; I had to sweep my dinner into the trash with a dustpan. Save your money unless you want to eat fireplace soot.
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 12, 2026</span>
-          <span class="badge">Unprompted review</span>
-        </div>
-      </article>
-
-      <!-- 2-Star Review 4 -->
-      <article class="review-card" data-stars="2">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-orange">LB</div>
-            <div>
-              <div class="reviewer-name">Lucie Bernard</div>
-              <div class="reviewer-meta">CH &bull; 5 reviews</div>
-            </div>
-          </div>
-          <div class="review-date">3 days ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 2 out of 5 stars">
-          <span class="star-box lg bg-2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">Too burnt to chew, bitter taste</h3>
-        <p class="review-body">
-          Truth in advertising, I suppose, since it's called Nouilles Brûlées et Steak. Still, there is a difference between crispy noodles and carbonized wires. The steak was far too burnt on the outside and turned to dry gray dust in the middle. My throat still feels dry from the smoke.
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 11, 2026</span>
-          <span class="badge">Unprompted review</span>
-        </div>
-      </article>
-
-      <!-- 1-Star Review 5 -->
-      <article class="review-card" data-stars="1">
-        <div class="review-header">
-          <div class="reviewer-info">
-            <div class="avatar av-blue">AP</div>
-            <div>
-              <div class="reviewer-name">Antoine Petit</div>
-              <div class="reviewer-meta">FR &bull; 31 reviews</div>
-            </div>
-          </div>
-          <div class="review-date">4 days ago</div>
-        </div>
-        <div class="stars" aria-label="Rated 1 out of 5 stars">
-          <span class="star-box lg bg-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          <span class="star-box lg bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-        </div>
-        <h3 class="review-title">Steak is ashes, noodles are burnt beyond recognition</h3>
-        <p class="review-body">
-          Do they cook with a flamethrower in the kitchen? My entrecôte arrived as a mound of white-and-gray ashes with a tiny burnt crust in the center. The noodles were charred completely black and tasted like burnt rubber. The only thing in my apartment that enjoyed it was our vacuum cleaner when I accidentally spilled the ashes on the floor.
-        </p>
-        <div class="review-badges">
-          <span class="badge">Date of experience: December 10, 2026</span>
-          <span class="badge">Unprompted review</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <!-- TrustScore Box -->
-    <div class="sidebar-card">
-      <div class="score-summary">
-        <div class="big-score">
-          <div class="num">1.5</div>
-          <div class="label">Bad</div>
-          <div class="stars">
-            <span class="star-box bg-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-half-1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-            <span class="star-box bg-gray"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-          </div>
-          <div class="count">1,428 reviews</div>
-        </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span>5-star</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 1%; background: #00b67a;"></div></div>
-            <span>1%</span>
-          </div>
-          <div class="bar-row">
-            <span>4-star</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
-            <span>0%</span>
-          </div>
-          <div class="bar-row">
-            <span>3-star</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
-            <span>0%</span>
-          </div>
-          <div class="bar-row">
-            <span>2-star</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 14%; background: #ff8622;"></div></div>
-            <span>14%</span>
-          </div>
-          <div class="bar-row">
-            <span>1-star</span>
-            <div class="bar-track"><div class="bar-fill" style="width: 85%; background: #ff3722;"></div></div>
-            <span>85%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-row">
-        <span class="info-icon">&#128226;</span>
-        <div>
-          <strong>No recent history of asking for reviews</strong>
-          <div style="color: var(--tp-text-muted); font-size: 13px;">This restaurant hasn't invited customers recently, so reviews may not be representative.</div>
-        </div>
-      </div>
-      <div class="info-row">
-        <span class="info-icon">&#128172;</span>
-        <div>
-          <strong>Hasn't replied to negative reviews</strong>
-          <div style="color: var(--tp-text-muted); font-size: 13px;">0% of 1-star and 2-star reviews about burnt noodles or ash steaks have received a reply.</div>
-        </div>
+            <p class="sidebar-footnote">Community reviews update for everyone. Sample examples do not affect this score.</p>
+          </section>
+          <section class="sidebar-card about-card" id="about">
+            <div class="section-eyebrow">A NOTE FROM THE ARCHIVIST</div><h2>Make-believe, served hot.</h2>
+            <p>This page is a satirical community project about an imaginary restaurant. Visitor-submitted reviews are public; the 200 generated examples are clearly marked and kept separate.</p>
+            <p>No review is labeled “verified.” Keep submissions relevant, respectful, and free of private information.</p>
+            <div class="archive-seal"><span aria-hidden="true">✳</span><span>FICTIONAL<br>RESTAURANT</span></div>
+          </section>
+          <section class="sidebar-card sidebar-aside"><span class="aside-flame" aria-hidden="true">♨</span><h2>Order well done?</h2><p>In this imaginary kitchen, that is taken as a personal challenge.</p></section>
+        </aside>
       </div>
     </div>
+  </main>
 
-    <!-- Company Details Card -->
-    <div class="sidebar-card about-card">
-      <h3>About Nouilles Brûlées et Steak</h3>
-      <p>
-        Parisian bistro specializing in high-temperature culinary incineration, serving signature carbonized noodles and well-past-done steaks reduced to fine gray ash.
-      </p>
-      <ul class="contact-list">
-        <li>&#128205; 42 Rue du Charbon, 75011 Paris, France</li>
-        <li>&#127760; nouillesbruleesetsteak.fr</li>
-        <li>&#127860; Category: Bistro &amp; Burnt Cuisine</li>
-      </ul>
-    </div>
-  </aside>
-</div>
+  <dialog class="moderator-dialog" id="moderatorDialog" aria-labelledby="moderatorTitle">
+    <button class="dialog-close" id="closeModerator" type="button" aria-label="Close moderator panel">×</button>
+    <div class="section-eyebrow">BUSINESS ACCESS</div><h2 id="moderatorTitle">Moderator sign-in</h2>
+    <p class="moderator-explainer">A private sign-in is required before review deletion controls appear. Clicking this panel open does not grant access.</p>
+    <form id="moderatorForm"><label class="form-field"><span>Authorized moderator email</span><input id="moderatorEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="submit-button" type="submit">Send secure sign-in link <span aria-hidden="true">↗</span></button></form>
+    <p id="moderatorMessage" class="form-message" role="status" aria-live="polite"></p>
+    <div id="moderatorSession" class="moderator-session" hidden><p id="moderatorIdentity"></p><button id="signOutModerator" type="button" class="reset-button">Sign out</button></div>
+    <div id="moderatorReviews" class="moderator-reviews" hidden><h3>Review moderation</h3><p>Remove only reviews that violate the site guidelines.</p><div id="moderatorReviewList"></div></div>
+  </dialog>
 
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="logo" style="margin-bottom: 10px;">
-        <svg viewBox="0 0 24 24"><path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64 2 8.77l6.91-1.01L12 1.5z"/></svg>
-        <span>Trustpilot</span>
-      </div>
-      <p class="footer-muted">Static parody recreation. Review submission forms and external links have been disabled.</p>
-    </div>
-    <div class="footer-muted">
-      &copy; 2026 Nouilles Brûlées et Steak Review Archive. All rights reserved.
-    </div>
-  </div>
-</footer>
-
-<script>
-  const filterButtons = document.querySelectorAll('#starFilters .pill');
-  const reviewCards = document.querySelectorAll('#reviewList .review-card');
-  const searchInput = document.getElementById('searchInput');
-
-  let activeStar = 'all';
-
-  function applyFilters() {
-    const query = searchInput.value.toLowerCase().trim();
-    reviewCards.forEach(card => {
-      const stars = card.getAttribute('data-stars');
-      const text = card.innerText.toLowerCase();
-      const matchesStar = activeStar === 'all' || stars === activeStar;
-      const matchesQuery = !query || text.includes(query);
-      card.style.display = (matchesStar && matchesQuery) ? 'block' : 'none';
-    });
-  }
-
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeStar = btn.getAttribute('data-filter');
-      applyFilters();
-    });
-  });
-
-  searchInput.addEventListener('input', applyFilters);
-</script>
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="footer-brand" href="#top"><img src="./assets/logo.jpg" alt="" width="38" height="38"><span>Untrustable Pilot</span></a><p>Independent parody review page. Community submissions and generated samples are clearly distinguished.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>Nouilles Brûlées et Steak is a fictional restaurant created for satire.</span><span>Made up with affection, served without a smoke alarm.</span></div>
+  </footer>
 </body>
 </html>
