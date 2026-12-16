@@ -5,12 +5,9 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = 'https://fdaueetqznounmrzchya.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_bvUwhhhvQyIeLYIXnSDBKg_FtHNjDx9';
 const PAGE_SIZE = 12;
-const SAMPLE_PAGE_SIZE = 12;
-const sampleReviews = [];
 let supabase = null;
 let reviews = [];
 let visibleCount = PAGE_SIZE;
-let visibleSampleCount = SAMPLE_PAGE_SIZE;
 let activeStar = 'all';
 let moderator = null;
 let channel = null;
@@ -22,7 +19,7 @@ const els = {
   list: $('#reviewList'), count: $('#reviewCount'), heroCount: $('#heroReviewCount'), score: $('#averageScore'), sideScore: $('#sideScore'),
   heroStars: $('#heroStars'), sideStars: $('#sideStars'), results: $('#resultsLine'), search: $('#searchInput'), sort: $('#sortSelect'),
   filters: $('#starFilters'), loadMore: $('#loadMore'), empty: $('#emptyState'), emptyTitle: $('#emptyTitle'), emptyText: $('#emptyText'),
-  sampleList: $('#sampleList'), loadSamples: $('#loadSamples'), businessLink: $('#businessLink'), dialog: $('#moderatorDialog'),
+  businessLink: $('#businessLink'), dialog: $('#moderatorDialog'),
   modForm: $('#moderatorForm'), modEmail: $('#moderatorEmail'), modMessage: $('#moderatorMessage'), modSession: $('#moderatorSession'),
   modIdentity: $('#moderatorIdentity'), modReviews: $('#moderatorReviews'), modReviewList: $('#moderatorReviewList'),
 };
@@ -45,6 +42,13 @@ function dateLabel(value) {
 function filledStars(rating) {
   const amount = Math.max(0, Math.min(5, Number(rating) || 0));
   return `${'★'.repeat(amount)}<span class="empty">${'★'.repeat(5 - amount)}</span>`;
+}
+function updateRatingStars() {
+  const selected = Number(els.form.querySelector('input[name="rating"]:checked')?.value || 0);
+  els.form.querySelectorAll('.rating-options label').forEach((label) => {
+    const rating = Number(label.querySelector('input')?.value || 0);
+    label.classList.toggle('selected', selected > 0 && rating <= selected);
+  });
 }
 function liveScore() {
   const total = reviews.length;
@@ -98,7 +102,7 @@ function reviewCard(review, isModerator = false) {
   name.textContent = review.display_name;
   const note = document.createElement('div');
   note.className = 'reviewer-note';
-  note.textContent = 'Community review · not verified';
+  note.textContent = 'Visitor-submitted · not verified';
   identity.append(name, note);
   reviewer.append(avatar, identity);
   const date = document.createElement('time');
@@ -139,13 +143,13 @@ function renderReviews() {
   els.list.replaceChildren(...shown.map((review) => reviewCard(review)));
   liveScore();
   els.results.textContent = filtered.length === reviews.length
-    ? `${reviews.length} community ${reviews.length === 1 ? 'review' : 'reviews'} · live updates on`
-    : `${filtered.length} of ${reviews.length} community reviews match`;
+    ? `${reviews.length} customer ${reviews.length === 1 ? 'review' : 'reviews'}`
+    : `${filtered.length} of ${reviews.length} customer reviews match`;
   const noMatch = reviews.length > 0 && filtered.length === 0;
   const noReviews = reviews.length === 0;
   els.empty.hidden = !(noMatch || noReviews);
-  els.emptyTitle.textContent = noMatch ? 'No reviews match those filters.' : 'No community reviews yet.';
-  els.emptyText.textContent = noMatch ? 'Try another search or clear the rating filter.' : 'Be the first to leave a review—or explore the 200 fictional examples below.';
+  els.emptyTitle.textContent = noMatch ? 'No reviews match those filters.' : 'No customer reviews yet.';
+  els.emptyText.textContent = noMatch ? 'Try another search or clear the rating filter.' : 'Be the first to share your experience.';
   els.loadMore.hidden = shown.length >= filtered.length || filtered.length === 0;
   els.loadMore.textContent = 'Load more reviews ↓';
   els.list.setAttribute('aria-busy', 'false');
@@ -163,7 +167,7 @@ async function refreshReviews() {
   if (moderator) renderModeratorReviews();
 }
 function setConnected() {
-  els.connection.textContent = 'Live community sync active';
+  els.connection.textContent = 'Customer review updates active';
   els.submit.disabled = false;
   els.submit.textContent = 'Post review ↗';
 }
@@ -195,7 +199,7 @@ async function submitReview(event) {
   if (!entry.display_name || !entry.title || !entry.body || !Number.isInteger(rating) || rating < 1 || rating > 5) {
     return setMessage(els.formMessage, 'Please complete each field and select a 1–5 star rating.', true);
   }
-  const lastPost = Number(localStorage.getItem('untrustablePilotLastPost') || 0);
+  const lastPost = Number(localStorage.getItem('restaurantReviewLastPost') || 0);
   if (Date.now() - lastPost < 30_000) return setMessage(els.formMessage, 'Please wait 30 seconds before posting another review.', true);
   els.submit.disabled = true;
   setMessage(els.formMessage, 'Posting your review…');
@@ -205,50 +209,12 @@ async function submitReview(event) {
     setMessage(els.formMessage, error.message.includes('row-level security') ? 'Review posting is not available right now.' : `Could not post your review: ${error.message}`, true);
     return;
   }
-  localStorage.setItem('untrustablePilotLastPost', String(Date.now()));
+  localStorage.setItem('restaurantReviewLastPost', String(Date.now()));
   els.form.reset();
   els.charCount.textContent = '0';
+  updateRatingStars();
   setMessage(els.formMessage, 'Review posted. It will appear for everyone shortly.');
   await refreshReviews();
-}
-async function loadSamples() {
-  try {
-    const response = await fetch('./reviews.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('Sample file unavailable');
-    const result = await response.json();
-    sampleReviews.push(...result);
-    renderSamples();
-  } catch (error) {
-    console.error(error);
-    $('#samples').querySelector('summary small').textContent = 'Fictional examples could not be loaded right now.';
-    els.loadSamples.hidden = true;
-  }
-}
-function renderSamples() {
-  const visible = sampleReviews.slice(0, visibleSampleCount);
-  const nodes = visible.map((sample) => {
-    const card = document.createElement('article');
-    card.className = 'sample-card';
-    const top = document.createElement('div');
-    top.className = 'sample-top';
-    const label = document.createElement('span');
-    label.textContent = `Mock example #${String(sample.id).padStart(3, '0')} · fictional`;
-    const stars = document.createElement('span');
-    stars.className = 'sample-stars';
-    stars.textContent = '★'.repeat(sample.rating) + '☆'.repeat(5 - sample.rating);
-    top.append(label, stars);
-    const title = document.createElement('h3');
-    title.textContent = sample.title;
-    const body = document.createElement('p');
-    body.textContent = sample.body;
-    card.append(top, title, body);
-    return card;
-  });
-  els.sampleList.replaceChildren(...nodes);
-  const remaining = sampleReviews.length - visible.length;
-  els.loadSamples.hidden = remaining <= 0;
-  els.loadSamples.textContent = remaining > 0 ? `Load ${Math.min(SAMPLE_PAGE_SIZE, remaining)} more examples ↓` : 'All 200 examples loaded';
-  $('#samples').querySelector('summary strong').textContent = `Browse ${sampleReviews.length} fictional review examples`;
 }
 function showModeratorDialog() {
   if (els.dialog.open) return;
@@ -330,6 +296,7 @@ function initializeSupabase() {
 }
 
 els.form.addEventListener('submit', submitReview);
+els.form.addEventListener('change', (event) => { if (event.target.matches('input[name="rating"]')) updateRatingStars(); });
 els.body.addEventListener('input', () => { els.charCount.textContent = String(els.body.value.length); });
 els.search.addEventListener('input', () => { visibleCount = PAGE_SIZE; renderReviews(); });
 els.sort.addEventListener('change', () => { visibleCount = PAGE_SIZE; renderReviews(); });
@@ -345,7 +312,6 @@ els.filters.addEventListener('click', (event) => {
   renderReviews();
 });
 els.loadMore.addEventListener('click', () => { visibleCount += PAGE_SIZE; renderReviews(); });
-els.loadSamples.addEventListener('click', () => { visibleSampleCount += SAMPLE_PAGE_SIZE; renderSamples(); });
 
 let businessClicks = 0;
 let businessTimer;
@@ -371,5 +337,4 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-loadSamples();
 initializeSupabase();

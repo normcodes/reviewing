@@ -1,0 +1,12 @@
+:root{--ink:#24211f;--ink-2:#37312c;--paper:#f7f2ec;--surface:#fffdfa;--green:#8f4933;--green-dark:#6d3424;--lime:#f0c879;--ember:#b94d32;--gold:#c18a2c}
+.site-header{background:rgba(36,33,31,.97)}
+.menu-link{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid rgba(240,200,121,.35);border-radius:999px;color:var(--lime);font-size:12px;font-weight:700;transition:background .16s,color .16s}
+.menu-link:hover{background:var(--lime);color:var(--ink)}
+.menu-card{background:linear-gradient(135deg,#282421,#49352b)}
+.story-card .order-note{margin:12px 0 0;color:#e2d7c7;font-size:9px;line-height:1.5}
+.rating-options label span{color:#c7ccc4!important}
+.rating-options label.selected span,.rating-options label:hover span{color:#d39a35!important}
+.rating-options label:focus-within span{outline-color:var(--green-dark)}
+.sidebar-aside .text-link{display:inline-flex;margin-top:12px;color:var(--green-dark)}
+.footer-bottom a{color:var(--lime);font-weight:700}
+@media(max-width:700px){.menu-link{display:none}}

@@ -4,26 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17241f">
-  <meta name="description" content="Rate and review the fictional Parisian bistro Nouilles Brûlées et Steak. A satirical community review page. User reviews are public; generated examples are clearly separated.">
-  <meta property="og:title" content="Untrustable Pilot — Nouilles Brûlées et Steak">
-  <meta property="og:description" content="A satirical review page for an imaginary Parisian bistro. Add a review, or browse 200 clearly labeled fictional examples.">
+  <meta name="description" content="Read and write customer reviews for Nouilles Brûlées et du Steak in Naperville, Illinois. Browse the menu and order through MenuFly.">
+  <meta property="og:title" content="Nouilles Brûlées et du Steak — Customer Reviews">
+  <meta property="og:description" content="Share your restaurant experience, read visitor-submitted reviews, and order from the MenuFly menu.">
   <meta property="og:image" content="./assets/logo.jpg">
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg">
   <link rel="stylesheet" href="./styles.css">
-  <title>Untrustable Pilot — Nouilles Brûlées et Steak</title>
+  <link rel="stylesheet" href="./restaurant.css">
+  <title>Nouilles Brûlées et du Steak — Customer Reviews</title>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="Untrustable Pilot home">
-        <img src="./assets/logo.jpg" alt="Illustration of a bowl of noodles and chopsticks" width="46" height="46">
-        <span class="wordmark-text"><span class="wordmark-title">Untrustable Pilot</span><span class="wordmark-kicker">Reviews with the heat turned up</span></span>
+      <a class="wordmark" href="#top" aria-label="Nouilles Brûlées et du Steak home">
+        <img src="./assets/logo.jpg" alt="Restaurant bowl logo" width="46" height="46">
+        <span class="wordmark-text"><span class="wordmark-title">Nouilles Brûlées et du Steak</span><span class="wordmark-kicker">Customer reviews & menu</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#reviews">Reviews</a>
-        <a href="#samples">200 examples</a>
+        <a class="menu-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food <span aria-hidden="true">↗</span></a>
         <a class="business-link" href="#business" id="businessLink" aria-label="For businesses. Click ten times to open the moderator sign-in panel.">For businesses</a>
         <a class="write-link" href="#write-review">Write a review <span aria-hidden="true">↗</span></a>
       </nav>
@@ -31,54 +32,50 @@
   </header>
 
   <main id="main">
-    <section class="fiction-banner" aria-label="Site disclosure">
-      <span class="banner-stamp">PARODY</span>
-      <p><strong>Nouilles Brûlées et Steak is fictional.</strong> The 200 sample reviews below are generated examples, not real customer feedback. Community reviews are submitted by visitors and labeled as such; this site is not affiliated with any third-party review platform.</p>
-    </section>
-
     <div class="page-shell" id="top">
-      <div class="breadcrumb" aria-label="Breadcrumb"><span>Paris dining</span><span aria-hidden="true">/</span><span>Community reviews</span><span aria-hidden="true">/</span><strong>Nouilles Brûlées et Steak</strong></div>
+      <div class="breadcrumb" aria-label="Breadcrumb"><span>Naperville dining</span><span aria-hidden="true">/</span><span>Customer reviews</span><span aria-hidden="true">/</span><strong>Nouilles Brûlées et du Steak</strong></div>
 
       <section class="profile-hero" aria-labelledby="restaurant-name">
         <div class="profile-main">
-          <div class="restaurant-logo"><img src="./assets/logo.jpg" alt="Restaurant's illustrated noodle-bowl logo" width="104" height="104"></div>
+          <div class="restaurant-logo"><img src="./assets/logo.jpg" alt="Restaurant bowl logo" width="104" height="104"></div>
           <div class="profile-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> Fictional Parisian bistro · community page</div>
-            <h1 id="restaurant-name">Nouilles Brûlées <span>et Steak</span></h1>
-            <p class="profile-description">A little char. A lot of charcoal. Tell the table what you think.</p>
-            <div class="profile-meta"><span><span aria-hidden="true">⌖</span> Paris, France</span><span class="meta-separator" aria-hidden="true">·</span><span id="connectionStatus" role="status">Connecting to community reviews…</span></div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Restaurant · Naperville, Illinois</div>
+            <h1 id="restaurant-name">Nouilles Brûlées <span>et du Steak</span></h1>
+            <p class="profile-description">Read customer feedback, share your experience, and browse the menu.</p>
+            <div class="profile-meta"><span><span aria-hidden="true">⌖</span> Naperville, IL</span><span class="meta-separator" aria-hidden="true">·</span><span id="connectionStatus" role="status">Connecting to customer reviews…</span></div>
           </div>
         </div>
-        <div class="rating-panel" aria-label="Community rating summary">
+        <div class="rating-panel" aria-label="Customer rating summary">
           <div class="rating-number" id="averageScore">—</div>
-          <div class="rating-detail"><div class="rating-stars" id="heroStars" aria-hidden="true">☆☆☆☆☆</div><div class="rating-out-of">out of 5 <span class="rating-divider">·</span> <span id="heroReviewCount">0</span> community reviews</div></div>
-          <div class="rating-caption">LIVE COMMUNITY SCORE</div>
+          <div class="rating-detail"><div class="rating-stars" id="heroStars" aria-hidden="true">☆☆☆☆☆</div><div class="rating-out-of">out of 5 <span class="rating-divider">·</span> <span id="heroReviewCount">0</span> customer reviews</div></div>
+          <div class="rating-caption">CUSTOMER RATING</div>
         </div>
       </section>
 
-      <section class="story-grid" aria-labelledby="story-title">
-        <div class="story-card">
-          <div class="section-eyebrow">THE MENU, ALLEGEDLY</div>
-          <h2 id="story-title">A little char. A <em>lot</em> of charcoal.</h2>
-          <p>In this entirely imaginary bistro, noodles arrive with the structural integrity of a dry twig and steak comes with a dustpan recommendation. One household appliance, however, has found its calling.</p>
-          <a class="text-link" href="#write-review">Add your take <span aria-hidden="true">↓</span></a>
+      <section class="story-grid" aria-labelledby="menu-title">
+        <div class="story-card menu-card">
+          <div class="section-eyebrow">ORDER FROM THE MENU</div>
+          <h2 id="menu-title">Ready to order?</h2>
+          <p>Browse the current menu and place your order through MenuFly. Checkout and any real delivery details are shown there.</p>
+          <a class="text-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food on MenuFly <span aria-hidden="true">↗</span></a>
+          <p class="order-note">The “70-billion-year drone delivery” is a joke, not an actual delivery estimate. Check MenuFly for current information.</p>
         </div>
-        <div class="topic-stack" aria-label="Recurring themes in the satire">
-          <article class="topic-row"><span class="topic-icon icon-ember" aria-hidden="true">✳</span><div><h3>Noodles, meet overcooking</h3><p>Dark, brittle, and apparently audible from the next table.</p></div><span class="topic-index">01</span></article>
-          <article class="topic-row"><span class="topic-icon icon-steak" aria-hidden="true">◈</span><div><h3>Steak of the afterlife</h3><p>Ordered medium. Arrived in its geological era.</p></div><span class="topic-index">02</span></article>
-          <article class="topic-row"><span class="topic-icon icon-vacuum" aria-hidden="true">⌁</span><div><h3>One happy vacuum</h3><p>Finally, a menu with excellent dust collection.</p></div><span class="topic-index">03</span></article>
+        <div class="topic-stack" aria-label="Restaurant information">
+          <article class="topic-row"><span class="topic-icon icon-ember" aria-hidden="true">✳</span><div><h3>Browse the menu</h3><p>See available dishes and current prices on MenuFly.</p></div><span class="topic-index">01</span></article>
+          <article class="topic-row"><span class="topic-icon icon-steak" aria-hidden="true">◈</span><div><h3>Order through MenuFly</h3><p>MenuFly handles the restaurant’s ordering flow.</p></div><span class="topic-index">02</span></article>
+          <article class="topic-row"><span class="topic-icon icon-vacuum" aria-hidden="true">⌁</span><div><h3>Share your experience</h3><p>Customer reviews and ratings appear below.</p></div><span class="topic-index">03</span></article>
         </div>
       </section>
 
-      <div class="section-rule"><span></span><span class="rule-label">THE COMMUNITY TABLE</span><span></span></div>
+      <div class="section-rule"><span></span><span class="rule-label">CUSTOMER REVIEWS</span><span></span></div>
 
       <div class="content-grid" id="reviews">
         <section class="reviews-column" aria-labelledby="reviews-title">
           <section class="write-card" id="write-review" aria-labelledby="write-title">
-            <div class="write-intro"><div class="section-eyebrow">YOUR TURN AT THE TABLE</div><h2 id="write-title">Leave a review</h2><p>Reviews are public and sync for everyone. This is a fictional restaurant, so please keep it playful and don’t include private information.</p></div>
+            <div class="write-intro"><div class="section-eyebrow">SHARE YOUR EXPERIENCE</div><h2 id="write-title">Leave a review</h2><p>Reviews are public and sync for everyone. Please keep feedback relevant and do not include private information.</p></div>
             <form id="reviewForm" class="review-form">
               <div class="form-top-row">
-                <label class="form-field name-field"><span>Your display name</span><input id="reviewerName" name="reviewerName" type="text" maxlength="48" minlength="2" placeholder="e.g. The Last Noodle" required autocomplete="nickname"></label>
+                <label class="form-field name-field"><span>Your display name</span><input id="reviewerName" name="reviewerName" type="text" maxlength="48" minlength="2" placeholder="Your name or nickname" required autocomplete="nickname"></label>
                 <fieldset class="rating-picker"><legend>Your rating</legend><div class="rating-options" role="radiogroup" aria-label="Choose a rating from one to five stars">
                   <label><input type="radio" name="rating" value="1" required><span aria-label="1 star">★</span></label>
                   <label><input type="radio" name="rating" value="2"><span aria-label="2 stars">★</span></label>
@@ -87,22 +84,22 @@
                   <label><input type="radio" name="rating" value="5"><span aria-label="5 stars">★</span></label>
                 </div></fieldset>
               </div>
-              <label class="form-field"><span>Review title</span><input id="reviewTitle" name="title" type="text" maxlength="90" minlength="3" placeholder="Give your review a headline" required></label>
-              <label class="form-field"><span>Your review</span><textarea id="reviewBody" name="body" rows="4" maxlength="1000" minlength="10" placeholder="What happened at this very imaginary restaurant?" required></textarea><small><span id="charCount">0</span>/1,000 characters</small></label>
+              <label class="form-field"><span>Review title</span><input id="reviewTitle" name="title" type="text" maxlength="90" minlength="3" placeholder="Summarize your experience" required></label>
+              <label class="form-field"><span>Your review</span><textarea id="reviewBody" name="body" rows="4" maxlength="1000" minlength="10" placeholder="What was your visit like?" required></textarea><small><span id="charCount">0</span>/1,000 characters</small></label>
               <div class="form-submit-row"><p>By posting, you understand this review will be visible to everyone.</p><button class="submit-button" id="submitReview" type="submit">Post review <span aria-hidden="true">↗</span></button></div>
               <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
             </form>
           </section>
 
           <div class="reviews-heading">
-            <div><div class="section-eyebrow">VISITOR-SUBMITTED · LIVE</div><h2 id="reviews-title">Community reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
-            <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort community reviews"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
+            <div><div class="section-eyebrow">VISITOR-SUBMITTED</div><h2 id="reviews-title">Customer reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
+            <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort customer reviews"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
           </div>
 
           <div class="controls-card">
-            <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search community reviews</span><input id="searchInput" type="search" placeholder="Search reviews…" autocomplete="off"><kbd>/</kbd></label>
-            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">No reviews are marked as verified</span></div>
-            <div class="filter-pills" id="starFilters" role="group" aria-label="Filter community reviews by rating">
+            <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search customer reviews</span><input id="searchInput" type="search" placeholder="Search reviews…" autocomplete="off"><kbd>/</kbd></label>
+            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">Visitor-submitted reviews</span></div>
+            <div class="filter-pills" id="starFilters" role="group" aria-label="Filter customer reviews by rating">
               <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="5" aria-pressed="false">5 stars <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="4" aria-pressed="false">4 stars <span>0</span></button>
@@ -111,40 +108,32 @@
               <button class="filter-pill" type="button" data-filter="1" aria-pressed="false">1 star <span>0</span></button>
             </div>
           </div>
-          <p class="results-line" id="resultsLine" aria-live="polite">Loading community reviews…</p>
+          <p class="results-line" id="resultsLine" aria-live="polite">Loading customer reviews…</p>
           <div class="review-list" id="reviewList" aria-live="polite" aria-busy="true"></div>
-          <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No community reviews yet.</h3><p id="emptyText">Be the first to leave a review—or explore the fictional examples below.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
+          <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No customer reviews yet.</h3><p id="emptyText">Be the first to share your experience.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
           <button class="load-more" id="loadMore" type="button" hidden>Load more reviews <span aria-hidden="true">↓</span></button>
-
-          <details class="sample-archive" id="samples">
-            <summary><span><span class="section-eyebrow">GENERATED DEMO CONTENT</span><strong>Browse 200 fictional review examples</strong><small>These are AI-generated samples, separate from community reviews and excluded from the live score.</small></span><span class="summary-chevron" aria-hidden="true">＋</span></summary>
-            <div class="sample-disclaimer">FICTIONAL EXAMPLES ONLY · No real reviewers, visits, or endorsements are represented here.</div>
-            <div class="sample-list" id="sampleList"></div>
-            <button class="load-more" id="loadSamples" type="button">Load more examples <span aria-hidden="true">↓</span></button>
-          </details>
         </section>
 
-        <aside class="sidebar" aria-label="Review summary and archive details">
+        <aside class="sidebar" aria-label="Customer rating and restaurant information">
           <section class="sidebar-card score-card" aria-labelledby="rating-breakdown-title">
-            <div class="card-topline"><span class="section-eyebrow">LIVE COMMUNITY SCORE</span><span class="score-badge">REAL-TIME</span></div>
-            <h2 id="rating-breakdown-title">The score so far</h2>
-            <div class="score-total"><strong id="sideScore">—</strong><div><div class="score-total-stars" id="sideStars" aria-hidden="true">☆☆☆☆☆</div><span>average visitor rating</span></div></div>
-            <div class="rating-bars" id="ratingBars" aria-label="Community review rating breakdown">
+            <div class="card-topline"><span class="section-eyebrow">CUSTOMER RATINGS</span><span class="score-badge">VISITOR REVIEWS</span></div>
+            <h2 id="rating-breakdown-title">Average customer rating</h2>
+            <div class="score-total"><strong id="sideScore">—</strong><div><div class="score-total-stars" id="sideStars" aria-hidden="true">☆☆☆☆☆</div><span>out of 5</span></div></div>
+            <div class="rating-bars" id="ratingBars" aria-label="Customer rating breakdown">
               <div class="rating-bar-row"><span>5</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="5" style="width:0%"></span></div><span class="bar-count" data-count="5">0</span></div>
               <div class="rating-bar-row"><span>4</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="4" style="width:0%"></span></div><span class="bar-count" data-count="4">0</span></div>
               <div class="rating-bar-row"><span>3</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="3" style="width:0%"></span></div><span class="bar-count" data-count="3">0</span></div>
               <div class="rating-bar-row"><span>2</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="2" style="width:0%"></span></div><span class="bar-count" data-count="2">0</span></div>
               <div class="rating-bar-row"><span>1</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="1" style="width:0%"></span></div><span class="bar-count" data-count="1">0</span></div>
             </div>
-            <p class="sidebar-footnote">Community reviews update for everyone. Sample examples do not affect this score.</p>
+            <p class="sidebar-footnote">The rating is calculated from visitor-submitted reviews.</p>
           </section>
           <section class="sidebar-card about-card" id="about">
-            <div class="section-eyebrow">A NOTE FROM THE ARCHIVIST</div><h2>Make-believe, served hot.</h2>
-            <p>This page is a satirical community project about an imaginary restaurant. Visitor-submitted reviews are public; the 200 generated examples are clearly marked and kept separate.</p>
-            <p>No review is labeled “verified.” Keep submissions relevant, respectful, and free of private information.</p>
-            <div class="archive-seal"><span aria-hidden="true">✳</span><span>FICTIONAL<br>RESTAURANT</span></div>
+            <div class="section-eyebrow">ABOUT THIS PAGE</div><h2>Reviews and ordering</h2>
+            <p>Customer reviews and ratings are submitted by visitors. Browse the current food menu and place orders through MenuFly.</p>
+            <a class="reset-button" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Open MenuFly menu ↗</a>
           </section>
-          <section class="sidebar-card sidebar-aside"><span class="aside-flame" aria-hidden="true">♨</span><h2>Order well done?</h2><p>In this imaginary kitchen, that is taken as a personal challenge.</p></section>
+          <section class="sidebar-card sidebar-aside"><span class="aside-flame" aria-hidden="true">♨</span><h2>Hungry?</h2><p>Open the menu to see current dishes, prices, and ordering details.</p><a class="text-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food ↗</a></section>
         </aside>
       </div>
     </div>
@@ -161,8 +150,8 @@
   </dialog>
 
   <footer class="site-footer">
-    <div class="footer-inner"><a class="footer-brand" href="#top"><img src="./assets/logo.jpg" alt="" width="38" height="38"><span>Untrustable Pilot</span></a><p>Independent parody review page. Community submissions and generated samples are clearly distinguished.</p><a class="back-top" href="#top">Back to top ↑</a></div>
-    <div class="footer-bottom"><span>Nouilles Brûlées et Steak is a fictional restaurant created for satire.</span><span>Made up with affection, served without a smoke alarm.</span></div>
+    <div class="footer-inner"><a class="footer-brand" href="#top"><img src="./assets/logo.jpg" alt="" width="38" height="38"><span>Nouilles Brûlées et du Steak</span></a><p>Customer reviews are submitted by visitors. Ordering and checkout are handled through MenuFly.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>Menu and ordering: <a href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">MenuFly ↗</a></span><span>Naperville, Illinois</span></div>
   </footer>
 </body>
 </html>
