@@ -22,6 +22,9 @@ const els = {
   businessLink: $('#businessLink'), dialog: $('#moderatorDialog'),
   modForm: $('#moderatorForm'), modEmail: $('#moderatorEmail'), modMessage: $('#moderatorMessage'), modSession: $('#moderatorSession'),
   modIdentity: $('#moderatorIdentity'), modReviews: $('#moderatorReviews'), modReviewList: $('#moderatorReviewList'),
+  modReviewForm: $('#moderatorReviewForm'), modReviewId: $('#moderatorReviewId'), modCustomerName: $('#moderatorCustomerName'),
+  modRating: $('#moderatorRating'), modTitle: $('#moderatorReviewTitle'), modBody: $('#moderatorReviewBody'),
+  modSaveReview: $('#saveModeratorReview'), modCancelEdit: $('#cancelModeratorEdit'), modEditMessage: $('#moderatorEditMessage'),
 };
 
 function escapeHTML(value) {
@@ -102,7 +105,8 @@ function reviewCard(review, isModerator = false) {
   name.textContent = review.display_name;
   const note = document.createElement('div');
   note.className = 'reviewer-note';
-  note.textContent = 'Visitor-submitted · not verified';
+  const isBusinessShared = review.submission_source === 'business';
+  note.textContent = isBusinessShared ? 'Business-shared · customer-provided, unverified' : 'Visitor-submitted · not verified';
   identity.append(name, note);
   reviewer.append(avatar, identity);
   const date = document.createElement('time');
@@ -124,7 +128,7 @@ function reviewCard(review, isModerator = false) {
   footer.className = 'review-footer';
   const label = document.createElement('span');
   label.className = 'review-label';
-  label.textContent = 'Visitor-submitted · public';
+  label.textContent = isBusinessShared ? 'Business-shared customer feedback · unverified' : 'Visitor-submitted · public';
   footer.append(label);
   if (isModerator) {
     const remove = document.createElement('button');
@@ -156,7 +160,7 @@ function renderReviews() {
 }
 async function refreshReviews() {
   if (!supabase) return;
-  const { data, error } = await supabase.from('reviews').select('id,display_name,rating,title,body,created_at').order('created_at', { ascending: false }).limit(1000);
+  const { data, error } = await supabase.from('reviews').select('id,display_name,rating,title,body,created_at,submission_source').order('created_at', { ascending: false }).limit(1000);
   if (error) {
     els.connection.textContent = 'Review service unavailable';
     setMessage(els.formMessage, 'Could not load reviews. Please refresh and try again.', true);
@@ -227,7 +231,7 @@ async function signInModerator(event) {
   setMessage(els.modMessage, 'Sending a sign-in link…');
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}` },
+    options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}`, shouldCreateUser: false },
   });
   setMessage(els.modMessage, error ? `Could not send sign-in link: ${error.message}` : 'If this email is authorized, a secure sign-in link is on its way.');
 }
@@ -245,8 +249,57 @@ async function checkModerator(session) {
   moderator = session.user;
   els.modSession.hidden = false;
   els.modIdentity.textContent = `Signed in as ${session.user.email}`;
-  setMessage(els.modMessage, 'Moderator access confirmed. Deletion actions are logged in the database.');
+  setMessage(els.modMessage, 'Moderator access confirmed. Additions, edits, and deletions are logged.');
   renderModeratorReviews();
+}
+function clearModeratorEditor() {
+  els.modReviewForm.reset();
+  els.modReviewId.value = '';
+  els.modSaveReview.textContent = 'Add review';
+  els.modCancelEdit.hidden = true;
+  setMessage(els.modEditMessage, '');
+}
+function editModeratedReview(review) {
+  if (!moderator) return;
+  els.modReviewId.value = review.id;
+  els.modCustomerName.value = review.display_name;
+  els.modRating.value = String(review.rating);
+  els.modTitle.value = review.title;
+  els.modBody.value = review.body;
+  els.modSaveReview.textContent = 'Save changes';
+  els.modCancelEdit.hidden = false;
+  setMessage(els.modEditMessage, `Editing “${review.title}”.`);
+  els.modTitle.focus();
+}
+async function saveModeratorReview(event) {
+  event.preventDefault();
+  if (!moderator || !supabase) return setMessage(els.modEditMessage, 'Moderator access is required.', true);
+  const reviewId = els.modReviewId.value;
+  const entry = {
+    display_name: els.modCustomerName.value.trim(),
+    rating: Number(els.modRating.value),
+    title: els.modTitle.value.trim(),
+    body: els.modBody.value.trim(),
+    submission_source: 'business',
+  };
+  if (entry.display_name.length < 2 || entry.display_name.length > 48 || !Number.isInteger(entry.rating) || entry.rating < 1 || entry.rating > 5 || entry.title.length < 3 || entry.title.length > 90 || entry.body.length < 10 || entry.body.length > 1000) {
+    return setMessage(els.modEditMessage, 'Check the name, 1–5 star rating, title, and review text.', true);
+  }
+  const isEdit = Boolean(reviewId);
+  els.modSaveReview.disabled = true;
+  setMessage(els.modEditMessage, isEdit ? 'Saving changes…' : 'Adding customer review…');
+  const request = isEdit
+    ? supabase.from('reviews').update(entry).eq('id', reviewId).select('id').maybeSingle()
+    : supabase.from('reviews').insert(entry).select('id').maybeSingle();
+  const { data, error } = await request;
+  els.modSaveReview.disabled = false;
+  if (error) return setMessage(els.modEditMessage, error.code === '42501' ? 'This account is not authorized to manage reviews.' : `Could not save review: ${error.message}`, true);
+  if (!data) return setMessage(els.modEditMessage, 'No review was changed. Refresh and try again.', true);
+  clearModeratorEditor();
+  await refreshReviews();
+  const message = isEdit ? 'Review updated for everyone.' : 'Customer-provided review added for everyone.';
+  setMessage(els.modEditMessage, message);
+  setMessage(els.modMessage, `${message} The change was recorded in the audit log.`);
 }
 function renderModeratorReviews() {
   if (!moderator) return;
@@ -258,14 +311,23 @@ function renderModeratorReviews() {
     const strong = document.createElement('strong');
     strong.textContent = review.title;
     const small = document.createElement('small');
-    small.textContent = `${review.display_name} · ${review.rating} star${review.rating === 1 ? '' : 's'}`;
+    const source = review.submission_source === 'business' ? 'business-shared' : 'visitor-submitted';
+    small.textContent = `${review.display_name} · ${review.rating} star${review.rating === 1 ? '' : 's'} · ${source}`;
     text.append(strong, small);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'delete-review';
-    button.textContent = 'Delete';
-    button.addEventListener('click', () => deleteReview(review));
-    row.append(text, button);
+    const actions = document.createElement('div');
+    actions.className = 'moderator-review-actions';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'reset-button';
+    edit.textContent = 'Edit';
+    edit.addEventListener('click', () => editModeratedReview(review));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'delete-review';
+    remove.textContent = 'Delete';
+    remove.addEventListener('click', () => deleteReview(review));
+    actions.append(edit, remove);
+    row.append(text, actions);
     return row;
   });
   els.modReviewList.replaceChildren(...nodes);
@@ -273,6 +335,7 @@ function renderModeratorReviews() {
 }
 async function deleteReview(review) {
   if (!moderator || !confirm(`Permanently delete “${review.title}” by ${review.display_name}?`)) return;
+  if (els.modReviewId.value === review.id) clearModeratorEditor();
   const { error } = await supabase.from('reviews').delete().eq('id', review.id);
   if (error) return setMessage(els.modMessage, `Delete failed: ${error.message}`, true);
   setMessage(els.modMessage, 'Review deleted for everyone.');
@@ -328,7 +391,9 @@ els.businessLink.addEventListener('click', (event) => {
 $('#closeModerator').addEventListener('click', () => els.dialog.close());
 els.dialog.addEventListener('click', (event) => { if (event.target === els.dialog) els.dialog.close(); });
 els.modForm.addEventListener('submit', signInModerator);
-$('#signOutModerator').addEventListener('click', async () => { await supabase?.auth.signOut(); moderator = null; els.modSession.hidden = true; els.modReviews.hidden = true; setMessage(els.modMessage, 'Signed out.'); });
+els.modReviewForm.addEventListener('submit', saveModeratorReview);
+els.modCancelEdit.addEventListener('click', clearModeratorEditor);
+$('#signOutModerator').addEventListener('click', async () => { await supabase?.auth.signOut(); moderator = null; els.modSession.hidden = true; els.modReviews.hidden = true; clearModeratorEditor(); setMessage(els.modMessage, 'Signed out.'); });
 $('#resetButton').addEventListener('click', () => { activeStar = 'all'; els.search.value = ''; els.filters.querySelector('[data-filter="all"]').click(); });
 document.addEventListener('keydown', (event) => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {

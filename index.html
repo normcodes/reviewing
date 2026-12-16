@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17241f">
-  <meta name="description" content="Read and write customer reviews for Nouilles Brûlées et du Steak in Naperville, Illinois. Browse the menu and order through MenuFly.">
+  <meta name="description" content="Read and write customer reviews for Nouilles Brûlées et du Steak in Naperville, Illinois. Browse the menu and order online.">
   <meta property="og:title" content="Nouilles Brûlées et du Steak — Customer Reviews">
-  <meta property="og:description" content="Share your restaurant experience, read visitor-submitted reviews, and order from the MenuFly menu.">
+  <meta property="og:description" content="Share your restaurant experience, read visitor-submitted reviews, and order from the menu.">
   <meta property="og:image" content="./assets/logo.jpg">
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg">
   <link rel="stylesheet" href="./styles.css">
@@ -56,13 +56,13 @@
         <div class="story-card menu-card">
           <div class="section-eyebrow">ORDER FROM THE MENU</div>
           <h2 id="menu-title">Ready to order?</h2>
-          <p>Browse the current menu and place your order through MenuFly. Checkout and any real delivery details are shown there.</p>
-          <a class="text-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food on MenuFly <span aria-hidden="true">↗</span></a>
-          <p class="order-note">The “70-billion-year drone delivery” is a joke, not an actual delivery estimate. Check MenuFly for current information.</p>
+          <p>Browse the current menu and place your order online. Checkout and any real delivery details are shown on the menu page.</p>
+          <a class="text-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food <span aria-hidden="true">↗</span></a>
+          <p class="order-note">The “70-billion-year drone delivery” is a joke, not an actual delivery estimate. Check the menu for current information.</p>
         </div>
         <div class="topic-stack" aria-label="Restaurant information">
-          <article class="topic-row"><span class="topic-icon icon-ember" aria-hidden="true">✳</span><div><h3>Browse the menu</h3><p>See available dishes and current prices on MenuFly.</p></div><span class="topic-index">01</span></article>
-          <article class="topic-row"><span class="topic-icon icon-steak" aria-hidden="true">◈</span><div><h3>Order through MenuFly</h3><p>MenuFly handles the restaurant’s ordering flow.</p></div><span class="topic-index">02</span></article>
+          <article class="topic-row"><span class="topic-icon icon-ember" aria-hidden="true">✳</span><div><h3>Browse the menu</h3><p>See available dishes and current prices.</p></div><span class="topic-index">01</span></article>
+          <article class="topic-row"><span class="topic-icon icon-steak" aria-hidden="true">◈</span><div><h3>Order online</h3><p>Ordering options are available from the menu page.</p></div><span class="topic-index">02</span></article>
           <article class="topic-row"><span class="topic-icon icon-vacuum" aria-hidden="true">⌁</span><div><h3>Share your experience</h3><p>Customer reviews and ratings appear below.</p></div><span class="topic-index">03</span></article>
         </div>
       </section>
@@ -92,13 +92,13 @@
           </section>
 
           <div class="reviews-heading">
-            <div><div class="section-eyebrow">VISITOR-SUBMITTED</div><h2 id="reviews-title">Customer reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
+            <div><div class="section-eyebrow">CUSTOMER FEEDBACK</div><h2 id="reviews-title">Customer reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
             <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort customer reviews"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
           </div>
 
           <div class="controls-card">
             <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search customer reviews</span><input id="searchInput" type="search" placeholder="Search reviews…" autocomplete="off"><kbd>/</kbd></label>
-            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">Visitor-submitted reviews</span></div>
+            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">All customer reviews</span></div>
             <div class="filter-pills" id="starFilters" role="group" aria-label="Filter customer reviews by rating">
               <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="5" aria-pressed="false">5 stars <span>0</span></button>
@@ -116,7 +116,7 @@
 
         <aside class="sidebar" aria-label="Customer rating and restaurant information">
           <section class="sidebar-card score-card" aria-labelledby="rating-breakdown-title">
-            <div class="card-topline"><span class="section-eyebrow">CUSTOMER RATINGS</span><span class="score-badge">VISITOR REVIEWS</span></div>
+            <div class="card-topline"><span class="section-eyebrow">CUSTOMER RATINGS</span><span class="score-badge">CUSTOMER REVIEWS</span></div>
             <h2 id="rating-breakdown-title">Average customer rating</h2>
             <div class="score-total"><strong id="sideScore">—</strong><div><div class="score-total-stars" id="sideStars" aria-hidden="true">☆☆☆☆☆</div><span>out of 5</span></div></div>
             <div class="rating-bars" id="ratingBars" aria-label="Customer rating breakdown">
@@ -126,12 +126,12 @@
               <div class="rating-bar-row"><span>2</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="2" style="width:0%"></span></div><span class="bar-count" data-count="2">0</span></div>
               <div class="rating-bar-row"><span>1</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="1" style="width:0%"></span></div><span class="bar-count" data-count="1">0</span></div>
             </div>
-            <p class="sidebar-footnote">The rating is calculated from visitor-submitted reviews.</p>
+            <p class="sidebar-footnote">The rating includes visitor submissions and customer feedback shared by the business.</p>
           </section>
           <section class="sidebar-card about-card" id="about">
             <div class="section-eyebrow">ABOUT THIS PAGE</div><h2>Reviews and ordering</h2>
-            <p>Customer reviews and ratings are submitted by visitors. Browse the current food menu and place orders through MenuFly.</p>
-            <a class="reset-button" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Open MenuFly menu ↗</a>
+            <p>Customer reviews come from visitors or customer feedback shared by the business with permission. Browse the current food menu and order online.</p>
+            <a class="reset-button" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Open menu ↗</a>
           </section>
           <section class="sidebar-card sidebar-aside"><span class="aside-flame" aria-hidden="true">♨</span><h2>Hungry?</h2><p>Open the menu to see current dishes, prices, and ordering details.</p><a class="text-link" href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">Buy food ↗</a></section>
         </aside>
@@ -142,16 +142,28 @@
   <dialog class="moderator-dialog" id="moderatorDialog" aria-labelledby="moderatorTitle">
     <button class="dialog-close" id="closeModerator" type="button" aria-label="Close moderator panel">×</button>
     <div class="section-eyebrow">BUSINESS ACCESS</div><h2 id="moderatorTitle">Moderator sign-in</h2>
-    <p class="moderator-explainer">A private sign-in is required before review deletion controls appear. Clicking this panel open does not grant access.</p>
+    <p class="moderator-explainer">Sign in with the authorized business account to manage customer reviews. The 10-click shortcut opens this panel but does not grant access.</p>
     <form id="moderatorForm"><label class="form-field"><span>Authorized moderator email</span><input id="moderatorEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><button class="submit-button" type="submit">Send secure sign-in link <span aria-hidden="true">↗</span></button></form>
     <p id="moderatorMessage" class="form-message" role="status" aria-live="polite"></p>
     <div id="moderatorSession" class="moderator-session" hidden><p id="moderatorIdentity"></p><button id="signOutModerator" type="button" class="reset-button">Sign out</button></div>
-    <div id="moderatorReviews" class="moderator-reviews" hidden><h3>Review moderation</h3><p>Remove only reviews that violate the site guidelines.</p><div id="moderatorReviewList"></div></div>
+    <div id="moderatorReviews" class="moderator-reviews" hidden>
+      <h3>Manage reviews</h3><p>Add or edit only genuine customer feedback shared with permission. Changes are logged.</p>
+      <form id="moderatorReviewForm" class="moderator-review-form">
+        <input id="moderatorReviewId" type="hidden">
+        <label class="form-field"><span>Customer name</span><input id="moderatorCustomerName" type="text" minlength="2" maxlength="48" required></label>
+        <label class="form-field"><span>Rating</span><select id="moderatorRating" required><option value="" disabled selected>Select a rating</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></label>
+        <label class="form-field"><span>Review title</span><input id="moderatorReviewTitle" type="text" minlength="3" maxlength="90" required></label>
+        <label class="form-field"><span>Review text</span><textarea id="moderatorReviewBody" minlength="10" maxlength="1000" rows="4" required></textarea></label>
+        <div class="moderator-form-actions"><button id="saveModeratorReview" class="submit-button" type="submit">Add review</button><button id="cancelModeratorEdit" class="reset-button" type="button" hidden>Cancel edit</button></div>
+        <p id="moderatorEditMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="moderatorReviewList"></div>
+    </div>
   </dialog>
 
   <footer class="site-footer">
-    <div class="footer-inner"><a class="footer-brand" href="#top"><img src="./assets/logo.jpg" alt="" width="38" height="38"><span>Nouilles Brûlées et du Steak</span></a><p>Customer reviews are submitted by visitors. Ordering and checkout are handled through MenuFly.</p><a class="back-top" href="#top">Back to top ↑</a></div>
-    <div class="footer-bottom"><span>Menu and ordering: <a href="https://m.menufly.app/page/KV3B9984" target="_blank" rel="noopener noreferrer">MenuFly ↗</a></span><span>Naperville, Illinois</span></div>
+    <div class="footer-inner"><a class="footer-brand" href="#top"><img src="./assets/logo.jpg" alt="" width="38" height="38"><span>Nouilles Brûlées et du Steak</span></a><p>Reviews come from visitors and customer feedback shared by the business with permission. Ordering and checkout are completed on the menu page.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-bottom"><span>Customer reviews and ratings</span><span>Naperville, Illinois</span></div>
   </footer>
 </body>
 </html>
