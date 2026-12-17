@@ -20,11 +20,11 @@ const els = {
   heroStars: $('#heroStars'), sideStars: $('#sideStars'), results: $('#resultsLine'), search: $('#searchInput'), sort: $('#sortSelect'),
   filters: $('#starFilters'), loadMore: $('#loadMore'), empty: $('#emptyState'), emptyTitle: $('#emptyTitle'), emptyText: $('#emptyText'),
   businessLink: $('#businessLink'), dialog: $('#moderatorDialog'),
-  modForm: $('#moderatorForm'), modEmail: $('#moderatorEmail'), modMessage: $('#moderatorMessage'), modSession: $('#moderatorSession'),
-  modIdentity: $('#moderatorIdentity'), modReviews: $('#moderatorReviews'), modReviewList: $('#moderatorReviewList'),
+  modMessage: $('#moderatorMessage'), modReviews: $('#moderatorReviews'), modReviewList: $('#moderatorReviewList'),
   modReviewForm: $('#moderatorReviewForm'), modReviewId: $('#moderatorReviewId'), modCustomerName: $('#moderatorCustomerName'),
   modRating: $('#moderatorRating'), modTitle: $('#moderatorReviewTitle'), modBody: $('#moderatorReviewBody'),
   modSaveReview: $('#saveModeratorReview'), modCancelEdit: $('#cancelModeratorEdit'), modEditMessage: $('#moderatorEditMessage'),
+  sampleList: $('#fictionalReviewList'), sampleArchive: $('#fictionalReviewArchive'),
 };
 
 function escapeHTML(value) {
@@ -159,6 +159,42 @@ function renderReviews() {
   els.loadMore.textContent = 'Load more reviews ↓';
   els.list.setAttribute('aria-busy', 'false');
 }
+function fictionalReviewCard(sample, businessName) {
+  const card = document.createElement('article');
+  card.className = 'sample-card';
+  const header = document.createElement('div');
+  header.className = 'sample-top';
+  const label = document.createElement('span');
+  label.textContent = `FICTIONAL EXAMPLE · ${sample.display_name} · ${businessName}`;
+  const stars = document.createElement('span');
+  stars.className = 'sample-stars';
+  stars.setAttribute('aria-label', `${sample.rating} of 5 fictional stars`);
+  stars.textContent = `${'★'.repeat(Number(sample.rating))}${'☆'.repeat(5 - Number(sample.rating))}`;
+  header.append(label, stars);
+  const title = document.createElement('h3');
+  title.textContent = sample.title;
+  const body = document.createElement('p');
+  body.textContent = sample.body;
+  const stamp = document.createElement('small');
+  stamp.className = 'sample-card-stamp';
+  stamp.textContent = 'FICTIONAL · NOT A CUSTOMER REVIEW';
+  card.append(header, title, body, stamp);
+  return card;
+}
+async function loadFictionalExamples() {
+  if (!els.sampleList || !els.sampleArchive) return;
+  try {
+    const response = await fetch('./fictional-review-examples.json');
+    if (!response.ok) throw new Error('Fictional examples could not be loaded.');
+    const data = await response.json();
+    if (data.fictional !== true || !Array.isArray(data.reviews) || data.reviews.length !== 50) throw new Error('The fictional gallery must contain exactly 50 labeled examples.');
+    const heading = els.sampleArchive.querySelector('summary strong');
+    if (heading) heading.textContent = `${data.reviews.length} fictional review examples`;
+    els.sampleList.replaceChildren(...data.reviews.map((review) => fictionalReviewCard(review, data.business_name)));
+  } catch (error) {
+    els.sampleList.textContent = `${error.message} The genuine review count and rating are unaffected.`;
+  }
+}
 async function refreshReviews() {
   if (!supabase) return;
   const { data, error } = await supabase.from('reviews').select('id,display_name,rating,title,body,created_at,submission_source').order('created_at', { ascending: false }).limit(1000);
@@ -223,34 +259,10 @@ async function submitReview(event) {
 }
 function showModeratorDialog() {
   if (els.dialog.open) return;
+  moderator = true;
   els.dialog.showModal();
-}
-async function signInModerator(event) {
-  event.preventDefault();
-  if (!supabase) return setMessage(els.modMessage, 'The review service is not configured yet.', true);
-  const email = els.modEmail.value.trim();
-  setMessage(els.modMessage, 'Sending a sign-in link…');
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}`, shouldCreateUser: false },
-  });
-  setMessage(els.modMessage, error ? `Could not send sign-in link: ${error.message}` : 'If this email is authorized, a secure sign-in link is on its way.');
-}
-async function checkModerator(session) {
-  moderator = null;
-  els.modSession.hidden = true;
-  els.modReviews.hidden = true;
-  if (!session?.user || !supabase) return;
-  const { data, error } = await supabase.rpc('is_review_moderator');
-  if (error || data !== true) {
-    setMessage(els.modMessage, 'This signed-in account is not authorized to moderate this site.', true);
-    await supabase.auth.signOut();
-    return;
-  }
-  moderator = session.user;
-  els.modSession.hidden = false;
-  els.modIdentity.textContent = `Signed in as ${session.user.email}`;
-  setMessage(els.modMessage, 'Moderator access confirmed. Additions, edits, and deletions are logged.');
+  els.modReviews.hidden = false;
+  setMessage(els.modMessage, 'Public editor active. Changes are logged as “public access”; no editor identity is recorded.');
   renderModeratorReviews();
 }
 function clearModeratorEditor() {
@@ -294,7 +306,7 @@ async function saveModeratorReview(event) {
     : supabase.from('reviews').insert(entry).select('id').maybeSingle();
   const { data, error } = await request;
   els.modSaveReview.disabled = false;
-  if (error) return setMessage(els.modEditMessage, error.code === '42501' ? 'This account is not authorized to manage reviews.' : `Could not save review: ${error.message}`, true);
+  if (error) return setMessage(els.modEditMessage, error.code === '42501' ? 'The public review editor permission is unavailable.' : `Could not save review: ${error.message}`, true);
   if (!data) return setMessage(els.modEditMessage, 'No review was changed. Refresh and try again.', true);
   clearModeratorEditor();
   await refreshReviews();
@@ -351,11 +363,9 @@ function initializeSupabase() {
     return;
   }
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     realtime: { params: { eventsPerSecond: 10 } },
   });
-  supabase.auth.getSession().then(({ data }) => checkModerator(data.session));
-  supabase.auth.onAuthStateChange((_event, session) => checkModerator(session));
   refreshReviews().then(startRealtime);
 }
 
@@ -391,10 +401,8 @@ els.businessLink.addEventListener('click', (event) => {
 });
 $('#closeModerator').addEventListener('click', () => els.dialog.close());
 els.dialog.addEventListener('click', (event) => { if (event.target === els.dialog) els.dialog.close(); });
-els.modForm.addEventListener('submit', signInModerator);
 els.modReviewForm.addEventListener('submit', saveModeratorReview);
 els.modCancelEdit.addEventListener('click', clearModeratorEditor);
-$('#signOutModerator').addEventListener('click', async () => { await supabase?.auth.signOut(); moderator = null; els.modSession.hidden = true; els.modReviews.hidden = true; clearModeratorEditor(); setMessage(els.modMessage, 'Signed out.'); });
 $('#resetButton').addEventListener('click', () => { activeStar = 'all'; els.search.value = ''; els.filters.querySelector('[data-filter="all"]').click(); });
 document.addEventListener('keydown', (event) => {
   if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
@@ -403,4 +411,5 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+loadFictionalExamples();
 initializeSupabase();

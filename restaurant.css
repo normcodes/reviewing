@@ -10,3 +10,6 @@
 .sidebar-aside .text-link{display:inline-flex;margin-top:12px;color:var(--green-dark)}
 .footer-bottom a{color:var(--lime);font-weight:700}
 @media(max-width:700px){.menu-link{display:none}}
+
+/* Independent Untrustable Pilot brand; restaurant identity remains in its profile card. */
+.site-header{background:rgba(16,39,33,.98)}

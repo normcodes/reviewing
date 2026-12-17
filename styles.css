@@ -28,3 +28,20 @@
 @media(max-width:700px){.breadcrumb{overflow:visible;white-space:normal;flex-wrap:wrap;row-gap:4px}.profile-meta{flex-wrap:wrap}.moderator-dialog{max-height:86dvh;padding:21px 18px}.moderator-reviews{max-height:calc(86dvh - 180px)}.moderator-review-row{align-items:flex-start}}
 
 .score-total-stars .empty{color:#ced2c8}
+
+
+/* Untrustable Pilot parody branding and clear fictional-gallery separation. */
+.brand-mark{display:grid;flex:0 0 46px;width:46px;height:46px;place-items:center;overflow:hidden;border:1px solid rgba(240,200,121,.58);border-radius:15px;background:#0b493a;box-shadow:0 5px 15px rgba(4,17,12,.18)}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand-mark-small{flex-basis:38px;width:38px;height:38px;border-radius:12px}
+.wordmark{gap:11px}
+.wordmark-title{font-size:20px;font-weight:800;letter-spacing:-.65px}
+.wordmark-kicker{color:#f0d69a;font-size:8px;letter-spacing:.08em}
+.sample-disclaimer{margin:0 17px 12px;padding:11px 13px;border:1px solid #ead6a3;border-radius:9px;background:#fff6df;color:#68572a;font-size:10px;font-weight:600;letter-spacing:0;line-height:1.6;text-transform:none}
+.sample-card-stamp{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #e7e6dc;color:#9b5d43;font-size:8px;font-weight:800;letter-spacing:.08em}
+.sample-top>span:first-child{font-size:8px;font-weight:700;letter-spacing:.045em}
+.sample-stars{flex:0 0 auto;white-space:nowrap}
+.moderator-explainer{padding:11px 12px;border-left:4px solid #b94d32;border-radius:0 9px 9px 0;background:#fff0e9;color:#68392e}
+.moderator-explainer strong{color:#922f22}
+@media(max-width:700px){.brand-mark{flex-basis:37px;width:37px;height:37px;border-radius:12px}.wordmark-title{font-size:14px}.wordmark-kicker{font-size:6.5px;letter-spacing:.025em}.main-nav>a.business-link{display:inline-flex;align-items:center;padding:7px 0;font-size:8px;white-space:nowrap}.main-nav{gap:8px}}
+@media(max-width:390px){.brand-mark{flex-basis:34px;width:34px;height:34px;border-radius:11px}.wordmark{gap:7px}.wordmark-title{font-size:12px;letter-spacing:-.4px}.wordmark-kicker{font-size:5.8px;letter-spacing:0}.main-nav{gap:5px}.main-nav>a.business-link{font-size:7px}.write-link{padding:8px 9px;font-size:9px}}
