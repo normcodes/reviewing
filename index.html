@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17241f">
-  <meta name="description" content="Untrustable Pilot is a restaurant review feed. Imaginary posts are clearly identified, are not customer feedback, and do not affect customer ratings.">
+  <meta name="description" content="Untrustable Pilot is a restaurant review feed with customer feedback, ratings, and an online menu.">
   <meta property="og:title" content="Untrustable Pilot — Restaurant Reviews">
-  <meta property="og:description" content="A restaurant review feed with clearly identified imaginary posts, separate from customer feedback and ratings.">
+  <meta property="og:description" content="A restaurant review feed with customer feedback, ratings, and an online menu.">
   <meta property="og:image" content="./assets/untrustable-pilot-mark.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/untrustable-pilot-mark.svg">
-  <link rel="stylesheet" href="./styles.css?v=red-imaginary-20261217c">
+  <link rel="stylesheet" href="./styles.css?v=red-feedback-20261217d">
   <link rel="stylesheet" href="./restaurant.css?v=public-editor-20261217">
   <title>Untrustable Pilot — Restaurant Reviews</title>
-  <script type="module" src="./app.js?v=red-imaginary-20261217c"></script>
+  <script type="module" src="./app.js?v=red-feedback-20261217d"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
         </div>
       </section>
 
-      <div class="section-rule"><span></span><span class="rule-label">REVIEW FEED · CUSTOMER FEEDBACK + IMAGINARY POSTS</span><span></span></div>
+      <div class="section-rule"><span></span><span class="rule-label">REVIEW FEED · CUSTOMER FEEDBACK</span><span></span></div>
 
       <div class="content-grid" id="reviews">
         <section class="reviews-column" aria-labelledby="reviews-title">
@@ -92,14 +92,14 @@
           </section>
 
           <div class="reviews-heading">
-            <div><div class="section-eyebrow">MIXED FEED · IMAGINARY POSTS IDENTIFIED</div><h2 id="reviews-title">Review feed <span class="count-pill" id="reviewCount">0</span></h2></div>
+            <div><div class="section-eyebrow">CUSTOMER FEEDBACK</div><h2 id="reviews-title">Review feed <span class="count-pill" id="reviewCount">0</span></h2></div>
             <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort review feed"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
           </div>
 
           <div class="controls-card">
             <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search review feed</span><input id="searchInput" type="search" placeholder="Search the feed…" autocomplete="off"><kbd>/</kbd></label>
-            <div class="filter-heading"><span>FILTER BY CUSTOMER RATING</span><span class="filter-note">All shows feed · star counts are customer-only</span></div>
-            <div class="filter-pills" id="starFilters" role="group" aria-label="All shows the feed; star filters and counts show customer reviews only">
+            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">Counts include all feedback in the feed</span></div>
+            <div class="filter-pills" id="starFilters" role="group" aria-label="Filter all customer feedback by star rating">
               <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="5" aria-pressed="false">5 stars <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="4" aria-pressed="false">4 stars <span>0</span></button>
@@ -109,7 +109,6 @@
             </div>
           </div>
           <p class="results-line" id="resultsLine" aria-live="polite">Loading review feed…</p>
-          <p class="feed-note">Posts marked <strong>Imaginary post · not customer feedback</strong> are part of the feed, but are excluded from customer-review totals and the customer rating.</p>
           <div class="review-list" id="reviewList" aria-live="polite" aria-busy="true"></div>
           <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No feed posts yet.</h3><p id="emptyText">Be the first to share customer feedback.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
           <button class="load-more" id="loadMore" type="button" hidden>Load more feed posts <span aria-hidden="true">↓</span></button>
@@ -127,7 +126,7 @@
               <div class="rating-bar-row"><span>2</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="2" style="width:0%"></span></div><span class="bar-count" data-count="2">0</span></div>
               <div class="rating-bar-row"><span>1</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="1" style="width:0%"></span></div><span class="bar-count" data-count="1">0</span></div>
             </div>
-            <p class="sidebar-footnote">This customer rating uses customer reviews only. Imaginary posts are excluded from the score and customer-review count.</p>
+            <p class="sidebar-footnote">Average and rating breakdown include all feedback displayed in this feed.</p>
           </section>
           <section class="sidebar-card about-card" id="about">
             <div class="section-eyebrow">ABOUT THIS PAGE</div><h2>Reviews and ordering</h2>
@@ -146,7 +145,7 @@
     <p class="moderator-explainer"><strong>Warning:</strong> no sign-in is required. Anyone who discovers this control can add, edit, or delete public reviews. Changes are logged as public access but cannot identify the person.</p>
     <p id="moderatorMessage" class="form-message" role="status" aria-live="polite"></p>
     <div id="moderatorReviews" class="moderator-reviews" hidden>
-      <h3>Manage reviews</h3><p>Add or edit customer feedback. Imaginary posts are identified in the feed and are not managed here.</p>
+      <h3>Manage reviews</h3><p>Add or edit feedback saved to the live review service. School-project entries are static site content.</p>
       <form id="moderatorReviewForm" class="moderator-review-form">
         <input id="moderatorReviewId" type="hidden">
         <label class="form-field"><span>Customer name</span><input id="moderatorCustomerName" type="text" minlength="2" maxlength="48" required></label>
@@ -161,7 +160,7 @@
   </dialog>
 
   <footer class="site-footer">
-    <div class="footer-inner"><a class="footer-brand" href="#top"><span class="brand-mark brand-mark-small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="13" fill="#C62828"/><path d="m24 5 4.2 12.1 12-5.3-6.6 11.3 8 8.3-13.1-2.4L24 43l-4.5-14-12.6 5 6.5-11.1-6.2-9.4 12.4 4.2L24 5Z" fill="#F0C879"/><circle cx="24" cy="24" r="3.4" fill="#C62828"/><path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#C62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Untrustable Pilot</span></a><p>Review feed. Posts marked “Imaginary post” are not customer feedback and do not affect customer-review totals or the customer rating.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-inner"><a class="footer-brand" href="#top"><span class="brand-mark brand-mark-small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="13" fill="#C62828"/><path d="m24 5 4.2 12.1 12-5.3-6.6 11.3 8 8.3-13.1-2.4L24 43l-4.5-14-12.6 5 6.5-11.1-6.2-9.4 12.4 4.2L24 5Z" fill="#F0C879"/><circle cx="24" cy="24" r="3.4" fill="#C62828"/><path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#C62828" stroke-width="2" stroke-linecap="round"/></svg></span><span>Untrustable Pilot</span></a><p>Browse customer feedback, ratings, and ordering information.</p><a class="back-top" href="#top">Back to top ↑</a></div>
     <div class="footer-bottom"><span>Customer reviews and ratings</span><span>Naperville, Illinois</span></div>
   </footer>
 </body>
