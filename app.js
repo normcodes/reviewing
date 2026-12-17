@@ -7,6 +7,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_bvUwhhhvQyIeLYIXnSDBKg_FtHNjDx9';
 const PAGE_SIZE = 12;
 let supabase = null;
 let reviews = [];
+let satireReviews = [];
 let visibleCount = PAGE_SIZE;
 let activeStar = 'all';
 let moderator = null;
@@ -24,7 +25,6 @@ const els = {
   modReviewForm: $('#moderatorReviewForm'), modReviewId: $('#moderatorReviewId'), modCustomerName: $('#moderatorCustomerName'),
   modRating: $('#moderatorRating'), modTitle: $('#moderatorReviewTitle'), modBody: $('#moderatorReviewBody'),
   modSaveReview: $('#saveModeratorReview'), modCancelEdit: $('#cancelModeratorEdit'), modEditMessage: $('#moderatorEditMessage'),
-  sampleList: $('#fictionalReviewList'), sampleArchive: $('#fictionalReviewArchive'),
 };
 
 function escapeHTML(value) {
@@ -59,7 +59,7 @@ function liveScore() {
   els.score.textContent = average;
   els.sideScore.textContent = average;
   els.heroCount.textContent = String(total);
-  els.count.textContent = String(total);
+  els.count.textContent = String(total + satireReviews.length);
   const scoreStars = filledStars(total ? Math.round(Number(average)) : 0);
   els.heroStars.innerHTML = scoreStars;
   els.sideStars.innerHTML = scoreStars;
@@ -70,29 +70,33 @@ function liveScore() {
     if (countNode) countNode.textContent = String(amount);
     if (bar) bar.style.width = `${total ? amount / total * 100 : 0}%`;
   });
+  const feedEntries = [...reviews, ...satireReviews];
   els.filters.querySelectorAll('[data-filter]').forEach((button) => {
     const filter = button.dataset.filter;
-    const amount = filter === 'all' ? total : reviews.filter((review) => Number(review.rating) === Number(filter)).length;
+    const amount = filter === 'all' ? feedEntries.length : reviews.filter((review) => Number(review.rating) === Number(filter)).length;
     const countNode = button.querySelector('span');
     if (countNode) countNode.textContent = String(amount);
   });
 }
 function filteredReviews() {
   const query = els.search.value.trim().toLocaleLowerCase();
-  let result = reviews.filter((review) => {
-    const ratingMatch = activeStar === 'all' || Number(review.rating) === Number(activeStar);
-    const text = `${review.display_name} ${review.title} ${review.body}`.toLocaleLowerCase();
+  const feedEntries = [...reviews, ...satireReviews];
+  let result = feedEntries.filter((review) => {
+    const ratingMatch = activeStar === 'all' || (!review.isSatire && Number(review.rating) === Number(activeStar));
+    const text = `${review.display_name} ${review.business_name || ''} ${review.title} ${review.body}`.toLocaleLowerCase();
     return ratingMatch && (!query || text.includes(query));
   });
+  const postedAt = (review) => review.isSatire ? 0 : (new Date(review.created_at).getTime() || 0);
   const sort = els.sort.value;
-  if (sort === 'lowest') result.sort((a, b) => Number(a.rating) - Number(b.rating) || new Date(b.created_at) - new Date(a.created_at));
-  else if (sort === 'highest') result.sort((a, b) => Number(b.rating) - Number(a.rating) || new Date(b.created_at) - new Date(a.created_at));
-  else result.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  if (sort === 'lowest') result.sort((a, b) => Number(a.rating) - Number(b.rating) || postedAt(b) - postedAt(a));
+  else if (sort === 'highest') result.sort((a, b) => Number(b.rating) - Number(a.rating) || postedAt(b) - postedAt(a));
+  else result.sort((a, b) => postedAt(b) - postedAt(a));
   return result;
 }
 function reviewCard(review, isModerator = false) {
   const card = document.createElement('article');
-  card.className = 'review-card';
+  const isSatire = review.isSatire === true;
+  card.className = isSatire ? 'review-card satire-review' : 'review-card';
   const header = document.createElement('div');
   header.className = 'review-card-header';
   const reviewer = document.createElement('div');
@@ -107,17 +111,20 @@ function reviewCard(review, isModerator = false) {
   const note = document.createElement('div');
   note.className = 'reviewer-note';
   const isBusinessShared = review.submission_source === 'business';
-  note.textContent = isBusinessShared ? 'Business-shared · customer-provided, unverified' : 'Visitor-submitted · not verified';
+  note.textContent = isSatire ? `SATIRE · ${review.business_name || 'IMAGINARY BUSINESS'} · NOT CUSTOMER FEEDBACK` : isBusinessShared ? 'Business-shared · customer-provided, unverified' : 'Visitor-submitted · not verified';
   identity.append(name, note);
   reviewer.append(avatar, identity);
   const date = document.createElement('time');
   date.className = 'review-date';
-  date.dateTime = review.created_at;
-  date.textContent = dateLabel(review.created_at);
+  if (isSatire) date.textContent = 'Satirical post';
+  else {
+    date.dateTime = review.created_at;
+    date.textContent = dateLabel(review.created_at);
+  }
   header.append(reviewer, date);
   const stars = document.createElement('div');
   stars.className = 'review-stars';
-  stars.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+  stars.setAttribute('aria-label', isSatire ? `${review.rating} of 5 stars on a satire post, not customer feedback` : `${review.rating} out of 5 stars`);
   stars.innerHTML = filledStars(review.rating);
   const title = document.createElement('h3');
   title.className = 'review-title';
@@ -129,9 +136,9 @@ function reviewCard(review, isModerator = false) {
   footer.className = 'review-footer';
   const label = document.createElement('span');
   label.className = 'review-label';
-  label.textContent = isBusinessShared ? 'Business-shared customer feedback · unverified' : 'Visitor-submitted · public';
+  label.textContent = isSatire ? 'Satire post · not customer feedback · excluded from customer rating' : isBusinessShared ? 'Business-shared customer feedback · unverified' : 'Visitor-submitted · public';
   footer.append(label);
-  if (isModerator) {
+  if (isModerator && !isSatire) {
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'delete-review';
@@ -144,55 +151,42 @@ function reviewCard(review, isModerator = false) {
 }
 function renderReviews() {
   const filtered = filteredReviews();
+  const totalFeed = reviews.length + satireReviews.length;
+  const customerMatches = filtered.filter((review) => !review.isSatire).length;
+  const satireMatches = filtered.length - customerMatches;
   const shown = filtered.slice(0, visibleCount);
   els.list.replaceChildren(...shown.map((review) => reviewCard(review)));
   liveScore();
-  els.results.textContent = filtered.length === reviews.length
-    ? `${reviews.length} customer ${reviews.length === 1 ? 'review' : 'reviews'}`
-    : `${filtered.length} of ${reviews.length} customer reviews match`;
-  const noMatch = reviews.length > 0 && filtered.length === 0;
-  const noReviews = reviews.length === 0;
+  const noFilters = activeStar === 'all' && !els.search.value.trim();
+  els.results.textContent = noFilters
+    ? `${totalFeed} feed posts: ${reviews.length} customer reviews + ${satireReviews.length} satire posts. Customer rating excludes satire.`
+    : `${filtered.length} of ${totalFeed} feed posts match (${customerMatches} customer, ${satireMatches} satire). Customer rating excludes satire.`;
+  const noMatch = totalFeed > 0 && filtered.length === 0;
+  const noReviews = totalFeed === 0;
   els.empty.hidden = !(noMatch || noReviews);
-  els.emptyTitle.textContent = noMatch ? 'No reviews match those filters.' : 'No customer reviews yet.';
-  els.emptyText.textContent = noMatch ? 'Try another search or clear the rating filter.' : 'Be the first to share your experience.';
+  els.emptyTitle.textContent = noMatch ? 'No feed posts match those filters.' : 'No reviews yet.';
+  els.emptyText.textContent = noMatch ? 'Try another search or clear the rating filter.' : 'Be the first to share customer feedback.';
   els.loadMore.hidden = shown.length >= filtered.length || filtered.length === 0;
-  els.loadMore.textContent = 'Load more reviews ↓';
+  els.loadMore.textContent = 'Load more feed posts ↓';
   els.list.setAttribute('aria-busy', 'false');
 }
-function fictionalReviewCard(sample, businessName) {
-  const card = document.createElement('article');
-  card.className = 'sample-card';
-  const header = document.createElement('div');
-  header.className = 'sample-top';
-  const label = document.createElement('span');
-  label.textContent = `FICTIONAL EXAMPLE · ${sample.display_name} · ${businessName}`;
-  const stars = document.createElement('span');
-  stars.className = 'sample-stars';
-  stars.setAttribute('aria-label', `${sample.rating} of 5 fictional stars`);
-  stars.textContent = `${'★'.repeat(Number(sample.rating))}${'☆'.repeat(5 - Number(sample.rating))}`;
-  header.append(label, stars);
-  const title = document.createElement('h3');
-  title.textContent = sample.title;
-  const body = document.createElement('p');
-  body.textContent = sample.body;
-  const stamp = document.createElement('small');
-  stamp.className = 'sample-card-stamp';
-  stamp.textContent = 'FICTIONAL · NOT A CUSTOMER REVIEW';
-  card.append(header, title, body, stamp);
-  return card;
-}
-async function loadFictionalExamples() {
-  if (!els.sampleList || !els.sampleArchive) return;
+async function loadSatirePosts() {
   try {
-    const response = await fetch('./fictional-review-examples.json');
-    if (!response.ok) throw new Error('Fictional examples could not be loaded.');
+    const response = await fetch('./satire-review-samples.json');
+    if (!response.ok) throw new Error('Satire posts could not be loaded.');
     const data = await response.json();
-    if (data.fictional !== true || !Array.isArray(data.reviews) || data.reviews.length !== 50) throw new Error('The fictional gallery must contain exactly 50 labeled examples.');
-    const heading = els.sampleArchive.querySelector('summary strong');
-    if (heading) heading.textContent = `${data.reviews.length} fictional review examples`;
-    els.sampleList.replaceChildren(...data.reviews.map((review) => fictionalReviewCard(review, data.business_name)));
+    if (data.fictional !== true || !Array.isArray(data.reviews) || data.reviews.length !== 50) throw new Error('The satire feed must contain exactly 50 tagged posts.');
+    satireReviews = data.reviews.map((review, index) => ({
+      ...review,
+      id: `satire-${index + 1}`,
+      business_name: data.business_name,
+      isSatire: true,
+      submission_source: 'satire',
+    }));
+    renderReviews();
   } catch (error) {
-    els.sampleList.textContent = `${error.message} The genuine review count and rating are unaffected.`;
+    console.error(error);
+    els.results.textContent = `${error.message} Customer counts and rating use customer reviews only.`;
   }
 }
 async function refreshReviews() {
@@ -411,5 +405,5 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-loadFictionalExamples();
+loadSatirePosts();
 initializeSupabase();

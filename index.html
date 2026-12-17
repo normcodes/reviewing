@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17241f">
-  <meta name="description" content="Untrustable Pilot is an independent parody review page. Real visitor reviews and clearly labeled fictional examples are kept separate.">
-  <meta property="og:title" content="Untrustable Pilot — Independent Parody Reviews">
-  <meta property="og:description" content="A parody review page. Fictional examples are clearly labeled and excluded from the live customer rating.">
+  <meta name="description" content="Untrustable Pilot is a parody restaurant review feed. Satire posts are tagged and excluded from customer-review counts and ratings.">
+  <meta property="og:title" content="Untrustable Pilot — Parody Review Feed">
+  <meta property="og:description" content="A parody restaurant review feed. Satire posts are tagged and excluded from customer ratings.">
   <meta property="og:image" content="./assets/untrustable-pilot-mark.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/untrustable-pilot-mark.svg">
-  <link rel="stylesheet" href="./styles.css?v=public-editor-20261217">
+  <link rel="stylesheet" href="./styles.css?v=inline-satire-20261217b">
   <link rel="stylesheet" href="./restaurant.css?v=public-editor-20261217">
-  <title>Untrustable Pilot — Independent Parody Reviews</title>
-  <script type="module" src="./app.js?v=public-editor-20261217"></script>
+  <title>Untrustable Pilot — Parody Review Feed</title>
+  <script type="module" src="./app.js?v=inline-satire-20261217b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="#top" aria-label="Untrustable Pilot home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4.5 40 12v12c0 10.5-6.7 16.1-16 20C14.7 40.1 8 34.5 8 24V12L24 4.5Z" fill="#0B493A" stroke="#F0C879" stroke-width="1.5"/><path d="m26 10-10 16h8l-2 12 11-17h-8l1-11Z" fill="#F0C879"/></svg></span>
-        <span class="wordmark-text"><span class="wordmark-title">Untrustable Pilot</span><span class="wordmark-kicker">Parody · not affiliated with Trustpilot</span></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="13" fill="#0B493A"/><path d="m24 5 4.2 12.1 12-5.3-6.6 11.3 8 8.3-13.1-2.4L24 43l-4.5-14-12.6 5 6.5-11.1-6.2-9.4 12.4 4.2L24 5Z" fill="#F0C879"/><circle cx="24" cy="24" r="3.4" fill="#0B493A"/><path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#0B493A" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="wordmark-text"><span class="wordmark-title">Untrustable Pilot</span><span class="wordmark-kicker">Parody review feed</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#reviews">Reviews</a>
@@ -67,7 +67,7 @@
         </div>
       </section>
 
-      <div class="section-rule"><span></span><span class="rule-label">CUSTOMER REVIEWS</span><span></span></div>
+      <div class="section-rule"><span></span><span class="rule-label">REVIEW FEED · CUSTOMER FEEDBACK + SATIRE</span><span></span></div>
 
       <div class="content-grid" id="reviews">
         <section class="reviews-column" aria-labelledby="reviews-title">
@@ -92,14 +92,14 @@
           </section>
 
           <div class="reviews-heading">
-            <div><div class="section-eyebrow">CUSTOMER FEEDBACK</div><h2 id="reviews-title">Customer reviews <span class="count-pill" id="reviewCount">0</span></h2></div>
-            <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort customer reviews"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
+            <div><div class="section-eyebrow">MIXED FEED · SATIRE IS TAGGED</div><h2 id="reviews-title">Review feed <span class="count-pill" id="reviewCount">0</span></h2></div>
+            <label class="sort-control">Sort <select id="sortSelect" aria-label="Sort review feed"><option value="newest">Newest first</option><option value="lowest">Lowest rating</option><option value="highest">Highest rating</option></select></label>
           </div>
 
           <div class="controls-card">
-            <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search customer reviews</span><input id="searchInput" type="search" placeholder="Search reviews…" autocomplete="off"><kbd>/</kbd></label>
-            <div class="filter-heading"><span>FILTER BY RATING</span><span class="filter-note">All customer reviews</span></div>
-            <div class="filter-pills" id="starFilters" role="group" aria-label="Filter customer reviews by rating">
+            <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search review feed</span><input id="searchInput" type="search" placeholder="Search the feed…" autocomplete="off"><kbd>/</kbd></label>
+            <div class="filter-heading"><span>FILTER BY CUSTOMER RATING</span><span class="filter-note">All shows feed · star counts are customer-only</span></div>
+            <div class="filter-pills" id="starFilters" role="group" aria-label="All shows the feed; star filters and counts show customer reviews only">
               <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="5" aria-pressed="false">5 stars <span>0</span></button>
               <button class="filter-pill" type="button" data-filter="4" aria-pressed="false">4 stars <span>0</span></button>
@@ -108,15 +108,11 @@
               <button class="filter-pill" type="button" data-filter="1" aria-pressed="false">1 star <span>0</span></button>
             </div>
           </div>
-          <p class="results-line" id="resultsLine" aria-live="polite">Loading customer reviews…</p>
+          <p class="results-line" id="resultsLine" aria-live="polite">Loading review feed…</p>
+          <p class="feed-note">Posts marked <strong>Satire · not customer feedback</strong> are part of the feed, but are excluded from customer-review totals and the customer rating.</p>
           <div class="review-list" id="reviewList" aria-live="polite" aria-busy="true"></div>
-          <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No customer reviews yet.</h3><p id="emptyText">Be the first to share your experience.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
-          <button class="load-more" id="loadMore" type="button" hidden>Load more reviews <span aria-hidden="true">↓</span></button>
-          <details class="sample-archive" id="fictionalReviewArchive">
-            <summary><span><strong>50 fictional review examples</strong><small>About an imaginary restaurant · excluded from the live rating</small></span><span class="summary-chevron" aria-hidden="true">+</span></summary>
-            <p class="sample-disclaimer">Every example below is invented, concerns an imaginary restaurant, and is not customer feedback about Nouilles Brûlées et du Steak. These examples do not affect the real review count or rating.</p>
-            <div class="sample-list" id="fictionalReviewList" aria-live="polite"></div>
-          </details>
+          <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3 id="emptyTitle">No feed posts yet.</h3><p id="emptyText">Be the first to share customer feedback.</p><button class="reset-button" id="resetButton" type="button">Clear search and filters</button></div>
+          <button class="load-more" id="loadMore" type="button" hidden>Load more feed posts <span aria-hidden="true">↓</span></button>
         </section>
 
         <aside class="sidebar" aria-label="Customer rating and restaurant information">
@@ -131,7 +127,7 @@
               <div class="rating-bar-row"><span>2</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="2" style="width:0%"></span></div><span class="bar-count" data-count="2">0</span></div>
               <div class="rating-bar-row"><span>1</span><span class="bar-star" aria-hidden="true">★</span><div class="bar-track"><span data-bar="1" style="width:0%"></span></div><span class="bar-count" data-count="1">0</span></div>
             </div>
-            <p class="sidebar-footnote">The rating includes visitor submissions and customer feedback shared by the business.</p>
+            <p class="sidebar-footnote">This customer rating uses customer reviews only. Satire posts are excluded from the score and customer-review count.</p>
           </section>
           <section class="sidebar-card about-card" id="about">
             <div class="section-eyebrow">ABOUT THIS PAGE</div><h2>Reviews and ordering</h2>
@@ -150,7 +146,7 @@
     <p class="moderator-explainer"><strong>Warning:</strong> no sign-in is required. Anyone who discovers this control can add, edit, or delete public reviews. Changes are logged as public access but cannot identify the person.</p>
     <p id="moderatorMessage" class="form-message" role="status" aria-live="polite"></p>
     <div id="moderatorReviews" class="moderator-reviews" hidden>
-      <h3>Manage reviews</h3><p>Add or edit genuine customer feedback. Fictional examples belong in the separate, labeled gallery.</p>
+      <h3>Manage reviews</h3><p>Add or edit customer feedback. Satire posts are tagged in the feed and are not managed here.</p>
       <form id="moderatorReviewForm" class="moderator-review-form">
         <input id="moderatorReviewId" type="hidden">
         <label class="form-field"><span>Customer name</span><input id="moderatorCustomerName" type="text" minlength="2" maxlength="48" required></label>
@@ -165,7 +161,7 @@
   </dialog>
 
   <footer class="site-footer">
-    <div class="footer-inner"><a class="footer-brand" href="#top"><span class="brand-mark brand-mark-small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4.5 40 12v12c0 10.5-6.7 16.1-16 20C14.7 40.1 8 34.5 8 24V12L24 4.5Z" fill="#0B493A" stroke="#F0C879" stroke-width="1.5"/><path d="m26 10-10 16h8l-2 12 11-17h-8l1-11Z" fill="#F0C879"/></svg></span><span>Untrustable Pilot</span></a><p>Independent parody. Real visitor reviews and fictional examples are clearly separated; fictional examples do not affect the score.</p><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="footer-inner"><a class="footer-brand" href="#top"><span class="brand-mark brand-mark-small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="13" fill="#0B493A"/><path d="m24 5 4.2 12.1 12-5.3-6.6 11.3 8 8.3-13.1-2.4L24 43l-4.5-14-12.6 5 6.5-11.1-6.2-9.4 12.4 4.2L24 5Z" fill="#F0C879"/><circle cx="24" cy="24" r="3.4" fill="#0B493A"/><path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#0B493A" stroke-width="2" stroke-linecap="round"/></svg></span><span>Untrustable Pilot</span></a><p>Parody review feed. Posts marked Satire are not customer feedback and do not affect customer-review totals or the customer rating.</p><a class="back-top" href="#top">Back to top ↑</a></div>
     <div class="footer-bottom"><span>Customer reviews and ratings</span><span>Naperville, Illinois</span></div>
   </footer>
 </body>

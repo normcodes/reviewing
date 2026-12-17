@@ -45,3 +45,15 @@
 .moderator-explainer strong{color:#922f22}
 @media(max-width:700px){.brand-mark{flex-basis:37px;width:37px;height:37px;border-radius:12px}.wordmark-title{font-size:14px}.wordmark-kicker{font-size:6.5px;letter-spacing:.025em}.main-nav>a.business-link{display:inline-flex;align-items:center;padding:7px 0;font-size:8px;white-space:nowrap}.main-nav{gap:8px}}
 @media(max-width:390px){.brand-mark{flex-basis:34px;width:34px;height:34px;border-radius:11px}.wordmark{gap:7px}.wordmark-title{font-size:12px;letter-spacing:-.4px}.wordmark-kicker{font-size:5.8px;letter-spacing:0}.main-nav{gap:5px}.main-nav>a.business-link{font-size:7px}.write-link{padding:8px 9px;font-size:9px}}
+
+
+/* Mixed feed: satire is visually tagged and remains distinct from customer scoring. */
+.feed-note{margin:0 1px 12px;padding:10px 12px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:#fff9e7;color:#66562f;font-size:10px;line-height:1.5}
+.feed-note strong{color:#4a3d1c}
+.review-card.satire-review{border-left:3px solid var(--gold);background:#fffcf3}
+.review-card.satire-review .avatar{background:#f3e8c4;color:#71591c}
+.review-card.satire-review .reviewer-note{color:#92712a;font-weight:700;letter-spacing:.035em}
+.review-card.satire-review .review-footer{align-items:flex-start}
+.review-card.satire-review .review-label{display:inline-block;max-width:100%;padding:5px 7px;border-radius:6px;background:#f8efd4;color:#705824;font-size:8px;letter-spacing:.02em;line-height:1.45}
+
+.load-more[hidden]{display:none}
