@@ -111,12 +111,12 @@ function reviewCard(review, isModerator = false) {
   const note = document.createElement('div');
   note.className = 'reviewer-note';
   const isBusinessShared = review.submission_source === 'business';
-  note.textContent = isSatire ? `SATIRE · ${review.business_name || 'IMAGINARY BUSINESS'} · NOT CUSTOMER FEEDBACK` : isBusinessShared ? 'Business-shared · customer-provided, unverified' : 'Visitor-submitted · not verified';
+  note.textContent = isSatire ? `IMAGINARY POST · ${review.business_name || 'IMAGINARY BUSINESS'} · NOT CUSTOMER FEEDBACK` : isBusinessShared ? 'Business-shared · customer-provided, unverified' : 'Visitor-submitted · not verified';
   identity.append(name, note);
   reviewer.append(avatar, identity);
   const date = document.createElement('time');
   date.className = 'review-date';
-  if (isSatire) date.textContent = 'Satirical post';
+  if (isSatire) date.textContent = 'Imaginary post';
   else {
     date.dateTime = review.created_at;
     date.textContent = dateLabel(review.created_at);
@@ -124,7 +124,7 @@ function reviewCard(review, isModerator = false) {
   header.append(reviewer, date);
   const stars = document.createElement('div');
   stars.className = 'review-stars';
-  stars.setAttribute('aria-label', isSatire ? `${review.rating} of 5 stars on a satire post, not customer feedback` : `${review.rating} out of 5 stars`);
+  stars.setAttribute('aria-label', isSatire ? `${review.rating} of 5 stars on an imaginary post, not customer feedback` : `${review.rating} out of 5 stars`);
   stars.innerHTML = filledStars(review.rating);
   const title = document.createElement('h3');
   title.className = 'review-title';
@@ -136,7 +136,7 @@ function reviewCard(review, isModerator = false) {
   footer.className = 'review-footer';
   const label = document.createElement('span');
   label.className = 'review-label';
-  label.textContent = isSatire ? 'Satire post · not customer feedback · excluded from customer rating' : isBusinessShared ? 'Business-shared customer feedback · unverified' : 'Visitor-submitted · public';
+  label.textContent = isSatire ? 'Imaginary post · not customer feedback · excluded from customer rating' : isBusinessShared ? 'Business-shared customer feedback · unverified' : 'Visitor-submitted · public';
   footer.append(label);
   if (isModerator && !isSatire) {
     const remove = document.createElement('button');
@@ -159,8 +159,8 @@ function renderReviews() {
   liveScore();
   const noFilters = activeStar === 'all' && !els.search.value.trim();
   els.results.textContent = noFilters
-    ? `${totalFeed} feed posts: ${reviews.length} customer reviews + ${satireReviews.length} satire posts. Customer rating excludes satire.`
-    : `${filtered.length} of ${totalFeed} feed posts match (${customerMatches} customer, ${satireMatches} satire). Customer rating excludes satire.`;
+    ? `${totalFeed} feed posts: ${reviews.length} customer reviews + ${satireReviews.length} imaginary posts. Imaginary posts are excluded from customer rating.`
+    : `${filtered.length} of ${totalFeed} feed posts match (${customerMatches} customer, ${satireMatches} imaginary). Imaginary posts are excluded from customer rating.`;
   const noMatch = totalFeed > 0 && filtered.length === 0;
   const noReviews = totalFeed === 0;
   els.empty.hidden = !(noMatch || noReviews);
@@ -173,9 +173,9 @@ function renderReviews() {
 async function loadSatirePosts() {
   try {
     const response = await fetch('./satire-review-samples.json');
-    if (!response.ok) throw new Error('Satire posts could not be loaded.');
+    if (!response.ok) throw new Error('Imaginary posts could not be loaded.');
     const data = await response.json();
-    if (data.fictional !== true || !Array.isArray(data.reviews) || data.reviews.length !== 50) throw new Error('The satire feed must contain exactly 50 tagged posts.');
+    if (data.fictional !== true || !Array.isArray(data.reviews) || data.reviews.length !== 50) throw new Error('The imaginary-post feed must contain exactly 50 clearly identified posts.');
     satireReviews = data.reviews.map((review, index) => ({
       ...review,
       id: `satire-${index + 1}`,

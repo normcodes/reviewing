@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Untrustable Pilot inverted compass-star parody mark">
-  <rect x="1" y="1" width="46" height="46" rx="13" fill="#0B493A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Untrustable Pilot red compass-star mark">
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="#C62828"/>
   <path d="m24 5 4.2 12.1 12-5.3-6.6 11.3 8 8.3-13.1-2.4L24 43l-4.5-14-12.6 5 6.5-11.1-6.2-9.4 12.4 4.2L24 5Z" fill="#F0C879"/>
-  <circle cx="24" cy="24" r="3.4" fill="#0B493A"/>
-  <path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#0B493A" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="3.4" fill="#C62828"/>
+  <path d="M24 8.5v8M24 31.5v8M8.5 24h8M31.5 24h8" stroke="#C62828" stroke-width="2" stroke-linecap="round"/>
 </svg>
